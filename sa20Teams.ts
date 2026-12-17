@@ -23,7 +23,7 @@ export const SA20_TEAMS: Team[] = [
     primaryColor: '#EA580C',
     accentColor: '#F59E0B',
     homeStadiumId: 'st-georges-gqeberha',
-    captain: 'Aiden Markram',
+    captain: 'Tristan Stubbs',
     auctionSummary: 'St George\'s coastal lineup anchored by Quinton de Kock, Mitchell Marsh, Tristan Stubbs, Marco Jansen, Anrich Nortje, Adam Milne & Senuran Muthusamy.',
   },
   {
@@ -47,7 +47,7 @@ export const SA20_TEAMS: Team[] = [
     primaryColor: '#EAB308',
     accentColor: '#1E293B',
     homeStadiumId: 'wanderers-johannesburg',
-    captain: 'Donovan Ferreira',
+    captain: 'TBC',
     auctionSummary: 'Wanderers Highveld hitters: Rilee Rossouw, James Vince, Leus du Plooy, Donovan Ferreira, Jason Holder, Duan Jansen, Akeal Hosein & Prenelan Subrayen.',
   },
   {
