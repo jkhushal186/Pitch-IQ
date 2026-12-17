@@ -12,7 +12,7 @@ export const SA20_TEAMS: Team[] = [
     accentColor: '#F59E0B',
     homeStadiumId: 'newlands-cape-town',
     captain: 'Rashid Khan',
-    auctionSummary: 'Season 5 Newlands roster: Rashid Khan (C), Ryan Rickelton, Nicholas Pooran, Reeza Hendricks, Will Jacks, Shimron Hetmyer, George Linde, Rabada & Trent Boult.',
+    auctionSummary: 'Official SA20 Season 5 captain: Rashid Khan. Squad profiles are being reconciled against the league\'s official 2027 team roster.',
   },
   {
     id: 'sa20-sec',
@@ -24,7 +24,7 @@ export const SA20_TEAMS: Team[] = [
     accentColor: '#F59E0B',
     homeStadiumId: 'st-georges-gqeberha',
     captain: 'Tristan Stubbs',
-    auctionSummary: 'St George\'s coastal lineup anchored by Quinton de Kock, Mitchell Marsh, Tristan Stubbs, Marco Jansen, Anrich Nortje, Adam Milne & Senuran Muthusamy.',
+    auctionSummary: 'Official SA20 Season 5 captain: Tristan Stubbs. Squad profiles are being reconciled against the league\'s official 2027 team roster.'s coastal lineup anchored by Quinton de Kock, Mitchell Marsh, Tristan Stubbs, Marco Jansen, Anrich Nortje, Adam Milne & Senuran Muthusamy.',
   },
   {
     id: 'sa20-dsg',
@@ -36,7 +36,7 @@ export const SA20_TEAMS: Team[] = [
     accentColor: '#EAB308',
     homeStadiumId: 'kingsmead-durban',
     captain: 'Aiden Markram',
-    auctionSummary: 'Kingsmead powerhouse: Markram, Heinrich Klaasen, Jos Buttler, Devon Conway, Kane Williamson, Liam Livingstone, Sam Curran, Sunil Narine & Gerald Coetzee.',
+    auctionSummary: 'Official SA20 Season 5 captain: Aiden Markram. Squad profiles are being reconciled against the league\'s official 2027 team roster.',
   },
   {
     id: 'sa20-jsk',
@@ -48,7 +48,7 @@ export const SA20_TEAMS: Team[] = [
     accentColor: '#1E293B',
     homeStadiumId: 'wanderers-johannesburg',
     captain: 'TBC',
-    auctionSummary: 'Wanderers Highveld hitters: Rilee Rossouw, James Vince, Leus du Plooy, Donovan Ferreira, Jason Holder, Duan Jansen, Akeal Hosein & Prenelan Subrayen.',
+    auctionSummary: 'Official SA20 Season 5 captain: TBC. Squad profiles are being reconciled against the league\'s official 2027 team roster.',
   },
   {
     id: 'sa20-pr',
@@ -60,7 +60,7 @@ export const SA20_TEAMS: Team[] = [
     accentColor: '#F59E0B',
     homeStadiumId: 'boland-park-paarl',
     captain: 'David Miller',
-    auctionSummary: 'Boland Park spin & chase specialists: David Miller (C), Joe Root, Lhuan-dre Pretorius, Azmatullah Omarzai, Sikandar Raza, Dan Lawrence, Bjorn Fortuin, Mujeeb & Baartman.',
+    auctionSummary: 'Official SA20 Season 5 captain: David Miller. Squad profiles are being reconciled against the league\'s official 2027 team roster.',
   },
   {
     id: 'sa20-pc',
@@ -72,7 +72,7 @@ export const SA20_TEAMS: Team[] = [
     accentColor: '#DC2626',
     homeStadiumId: 'centurion-supersport',
     captain: 'Keshav Maharaj',
-    auctionSummary: 'Centurion altitude attackers: Keshav Maharaj, Phil Salt, Matthew Short, Dewald Brevis, Sherfane Rutherford, Andre Russell, Lungi Ngidi & Lizaad Williams.',
+    auctionSummary: 'Official SA20 Season 5 captain: Keshav Maharaj. Squad profiles are being reconciled against the league\'s official 2027 team roster.',
   },
 ];
 
