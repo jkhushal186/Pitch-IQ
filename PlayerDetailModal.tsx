@@ -6,9 +6,9 @@ import {
   Player,
   Stadium,
   WeatherCondition,
-} from '../cricket';
+} from './cricket';
 import { PlayerAvatar } from './PlayerAvatar';
-import { classifyPlayer, computePlayerPitchFit, evaluatePlayerAcrossStrips } from '../pitchEngine';
+import { classifyPlayer, computePlayerPitchFit, evaluatePlayerAcrossStrips } from './pitchEngine';
 
 interface PlayerDetailModalProps {
   player: Player | null;
