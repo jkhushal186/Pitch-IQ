@@ -12,7 +12,7 @@ export const IPL_TEAMS: Team[] = [
     accentColor: '#F59E0B',
     homeStadiumId: 'wankhede-mumbai',
     captain: 'Rohit Sharma',
-    auctionSummary: 'Rohit Sharma returns as captain; Arshdeep Singh traded in from PBKS (₹18 Cr for Hardik Pandya) + record ₹28 Cr Dec 16 buy Matheesha Pathirana & 7 uncapped Dec 16 picks.',
+    auctionSummary: 'Official IPL 2027 captain: Rohit Sharma. Current player profiles are being reconciled against the official retention, trade and auction records.',
   },
   {
     id: 'ipl-pbks',
@@ -24,7 +24,7 @@ export const IPL_TEAMS: Team[] = [
     accentColor: '#CBD5E1',
     homeStadiumId: 'mullanpur-chandigarh',
     captain: 'Shreyas Iyer',
-    auctionSummary: 'Blockbuster ₹18 Cr trade brings in Hardik Pandya (for Arshdeep Singh) alongside Shreyas Iyer (C), Stoinis, Marco Jansen, Chahal & Dec 16 buys Trent Boult (₹5.2 Cr), Akash Deep, Nikhil Chaudhary, Gleeson & Aman Khan.',
+    auctionSummary: 'Official IPL 2027 captain: Shreyas Iyer. Current player profiles are being reconciled against the official retention, trade and auction records.',
   },
   {
     id: 'ipl-csk',
@@ -36,7 +36,7 @@ export const IPL_TEAMS: Team[] = [
     accentColor: '#2563EB',
     homeStadiumId: 'chepauk-chennai',
     captain: 'Ruturaj Gaikwad',
-    auctionSummary: 'Ruturaj Gaikwad (C) with Sanju Samson, Liam Livingstone & Jack Edwards (trades), Dube, Brevis, Noor Ahmad & Dec 16 buys Samant Jakhar (₹5.2 Cr), Avesh Khan, Tushar Deshpande, Nathan Smith & Nitish Rana.',
+    auctionSummary: 'Official IPL 2027 captain: Ruturaj Gaikwad. Current player profiles are being reconciled against the official retention, trade and auction records.',
   },
   {
     id: 'ipl-rcb',
@@ -48,7 +48,7 @@ export const IPL_TEAMS: Team[] = [
     accentColor: '#F59E0B',
     homeStadiumId: 'chinnaswamy-bengaluru',
     captain: 'Rajat Patidar',
-    auctionSummary: 'Defending champions retained Kohli, Patidar (C), Salt, Hazlewood, Bhuvneshwar, Nuwan Thushara, Krunal & Venkatesh Iyer; added Tom Curran (₹2 Cr), Shahrukh Khan (₹1.6 Cr), Manvanth Kumar, Pratyush Kumar & Badal Rawat.',
+    auctionSummary: 'Official IPL 2027 captain: Rajat Patidar. Current player profiles are being reconciled against the official retention, trade and auction records.',
   },
   {
     id: 'ipl-kkr',
@@ -59,8 +59,8 @@ export const IPL_TEAMS: Team[] = [
     primaryColor: '#7C3AED',
     accentColor: '#F59E0B',
     homeStadiumId: 'eden-gardens-kolkata',
-    captain: 'Sunil Narine',
-    auctionSummary: 'Dec 16 haul: Ben Stokes (₹14 Cr), Dan Lawrence (₹9 Cr), Nehal Wadhera (₹6 Cr), Rahul Tripathi, Shamar Joseph, Yudhvir Singh Charak, Onkar Tarmale & Sairaj Patil join Cameron Green, Narine, Rinku & Varun.',
+    captain: 'Ajinkya Rahane',
+    auctionSummary: 'Official IPL 2027 captain: Ajinkya Rahane. Current player profiles are being reconciled against the official retention, trade and auction records.',
   },
   {
     id: 'ipl-srh',
@@ -72,7 +72,7 @@ export const IPL_TEAMS: Team[] = [
     accentColor: '#1E293B',
     homeStadiumId: 'uppal-hyderabad',
     captain: 'Pat Cummins',
-    auctionSummary: 'Dec 16 buys Bailapudi Yeswanth (₹15.25 Cr), Shai Hope (₹3.8 Cr), Ravi Singh (₹3.2 Cr), Abishek Porel (₹3 Cr), Shimron Hetmyer, Rachin Ravindra & Abhilash Shetty join Cummins, Abhishek, Klaasen, Ishan, Natarajan & Khaleel.',
+    auctionSummary: 'Official IPL 2027 captain: Pat Cummins. Current player profiles are being reconciled against the official retention, trade and auction records.',
   },
   {
     id: 'ipl-rr',
@@ -84,7 +84,7 @@ export const IPL_TEAMS: Team[] = [
     accentColor: '#2563EB',
     homeStadiumId: 'sawai-mansingh-jaipur',
     captain: 'Riyan Parag',
-    auctionSummary: 'Captain Riyan Parag leads Jaiswal, Jadeja, Jurel, Archer, Mohammed Shami (traded) & Ravi Bishnoi plus Dec 16 buys Nahid Rana (₹15 Cr), James Coles (₹7.2 Cr), Vikalp Tiwari, Pukhraj Mann & Kodimela Himateja.',
+    auctionSummary: 'Official IPL 2027 captain: Riyan Parag. Current player profiles are being reconciled against the official retention, trade and auction records.',
   },
   {
     id: 'ipl-dc',
@@ -96,7 +96,7 @@ export const IPL_TEAMS: Team[] = [
     accentColor: '#DC2626',
     homeStadiumId: 'arun-jaitley-delhi',
     captain: 'KL Rahul',
-    auctionSummary: 'KL Rahul captains with Rishabh Pant traded back from LSG (₹15 Cr); Dec 16 buys Sonny Baker (₹24 Cr), Paul Walter (₹5.2 Cr), Mahli Beardman (₹4.4 Cr), Unadkat, Sukhdeep Bajwa & Sahil Parakh join Axar & Stubbs.',
+    auctionSummary: 'Official IPL 2027 captain: KL Rahul. Current player profiles are being reconciled against the official retention, trade and auction records.',
   },
   {
     id: 'ipl-gt',
@@ -108,7 +108,7 @@ export const IPL_TEAMS: Team[] = [
     accentColor: '#F59E0B',
     homeStadiumId: 'narendra-modi-ahmedabad',
     captain: 'Shubman Gill',
-    auctionSummary: 'Added Harshal Patel (SRH trade), Suryansh Shedge (PBKS trade), Anrich Nortje (₹3.2 Cr), Yash Rathod & Md Kounain Quraishi to Gill, Sai Sudharsan, Buttler, Rashid Khan, Rabada, Siraj & Prasidh.',
+    auctionSummary: 'Official IPL 2027 captain: Shubman Gill. Current player profiles are being reconciled against the official retention, trade and auction records.',
   },
   {
     id: 'ipl-lsg',
@@ -119,8 +119,8 @@ export const IPL_TEAMS: Team[] = [
     primaryColor: '#0EA5E9',
     accentColor: '#EA580C',
     homeStadiumId: 'ekana-lucknow',
-    captain: 'Nicholas Pooran',
-    auctionSummary: 'Traded in Kuldeep Yadav & Sam Curran; Dec 16 record buy Siddharth Joon (₹19.75 Cr), Uday Saharan (₹6.4 Cr), Deepak Chahar (₹4 Cr), Spencer Johnson, Chameera, Raj Limbani & Emanjot Chahal join Pooran, Markram & Mayank.',
+    captain: 'Rishabh Pant',
+    auctionSummary: 'Official IPL 2027 captain: Rishabh Pant. Current player profiles are being reconciled against the official retention, trade and auction records.',
   },
 ];
 
