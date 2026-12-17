@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
-import { GLOBAL_STADIUMS } from './data/stadiums';
-import { GLOBAL_TEAMS, INITIAL_PLAYERS } from './data/teams';
-import { IPL_PLAYERS, IPL_TEAMS } from './data/iplTeams';
-import { SA20_PLAYERS, SA20_TEAMS } from './data/sa20Teams';
+import { GLOBAL_STADIUMS } from './stadiums';
+import { GLOBAL_TEAMS, INITIAL_PLAYERS } from './teams';
+import { IPL_PLAYERS, IPL_TEAMS } from './iplTeams';
+import { SA20_PLAYERS, SA20_TEAMS } from './sa20Teams';
 import {
   CricketFormat,
   GroundedSource,
@@ -15,14 +15,14 @@ import {
   Stadium,
   Team,
   WeatherCondition,
-} from './types/cricket';
-import { buildInstantPlayingXI, resolveStadiumWithStrip } from './utils/pitchEngine';
-import { PitchIntelView } from './components/PitchIntelView';
-import { SquadMatrixView } from './components/SquadMatrixView';
-import { TacticalGroundView } from './components/TacticalGroundView';
-import { BroadcastExportStudio } from './components/BroadcastExportStudio';
-import { PlayerDetailModal } from './components/PlayerDetailModal';
-import { LeagueHubView } from './components/LeagueHubView';
+} from './cricket';
+import { buildInstantPlayingXI, resolveStadiumWithStrip } from './pitchEngine';
+import { PitchIntelView } from './PitchIntelView';
+import { SquadMatrixView } from './SquadMatrixView';
+import { TacticalGroundView } from './TacticalGroundView';
+import { BroadcastExportStudio } from './BroadcastExportStudio';
+import { PlayerDetailModal } from './PlayerDetailModal';
+import { LeagueHubView } from './LeagueHubView';
 
 type AppTab = 'pitch' | 'ipl' | 'sa20' | 'squad' | 'ground' | 'export';
 
