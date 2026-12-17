@@ -86,6 +86,8 @@ export default function App() {
     [teams, selectedTeamId]
   );
 
+  const activeCaptain = selectedTeam.captainByFormat?.[format] || selectedTeam.captain;
+
   const activeTeamSquad = useMemo(
     () => seriesAnalysisPlayers
       ? seriesAnalysisPlayers.filter((p) => !p.retiredFormats?.includes(format))
@@ -126,7 +128,7 @@ export default function App() {
     }
     return buildInstantPlayingXI(
       selectedTeam.name,
-      selectedTeam.captain,
+      activeCaptain,
       activeTeamSquad,
       effectiveStadium,
       weather,
@@ -140,7 +142,7 @@ export default function App() {
     aiAnalysisOverride,
     analysisKey,
     selectedTeam.name,
-    selectedTeam.captain,
+    activeCaptain,
     selectedTeam.league,
     activeTeamSquad,
     effectiveStadium,
