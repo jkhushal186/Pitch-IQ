@@ -75,7 +75,6 @@ const WEATHERS: WeatherCondition[] = [
   'Cool Crisp',
 ];
 
-const HERO_STADIUM_IMG = '/src/assets/images/stadium_floodlights_hero_1797519520955.jpg';
 const RED_CLAY_IMG = '/src/assets/images/pitch_red_clay_macro_1797519522318.jpg';
 const BLACK_SOIL_IMG = '/src/assets/images/pitch_black_soil_macro_1797519521666.jpg';
 
@@ -264,9 +263,11 @@ export function PitchIntelView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-7 relative rounded-2xl overflow-hidden border border-white/12 bg-[#090F1A]/48 backdrop-blur-xl flex flex-col justify-between min-h-[340px]">
           <img
-            src={HERO_STADIUM_IMG}
-            alt={selectedStadium.name}
-            className="absolute inset-0 w-full h-full object-cover opacity-30"
+            key={selectedStadium.id}
+            src={`/api/cricket/stadium-photo?name=${encodeURIComponent(selectedStadium.name)}&city=${encodeURIComponent(selectedStadium.city)}&country=${encodeURIComponent(selectedStadium.country)}`}
+            alt={`${selectedStadium.name}, ${selectedStadium.city}`}
+            onError={(event) => { event.currentTarget.style.opacity = "0"; }}
+            className="absolute inset-0 w-full h-full object-cover opacity-35 transition-opacity duration-300"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#060A12]/85 via-[#060A12]/45 to-[#060A12]/25" />
 
