@@ -128,9 +128,9 @@ export function SquadMatrixView({
           <div>
             <div className="text-xs text-slate-300 flex items-center gap-2">
               <Globe2 className="w-3.5 h-3.5 text-emerald-400" />
-              <span>{activeDisplayTeam.type} Squad</span>
+              <span>{activeDisplayTeam.league === 'International' ? 'International Player Pool' : 'Franchise Player Pool'}</span>
               <span aria-hidden="true">·</span>
-              <span>Captain: {activeDisplayTeam.captainByFormat?.[format] || activeDisplayTeam.captain}</span>
+              <span>Captain: {activeDisplayTeam.captainByFormat?.[format] || (activeDisplayTeam.league === 'International' ? 'Not verified' : activeDisplayTeam.captain)}</span>
               {activeDisplayTeam.viceCaptainByFormat?.[format] && <><span aria-hidden="true">·</span><span>Vice-captain: {activeDisplayTeam.viceCaptainByFormat[format]}</span></>}
               <span aria-hidden="true">·</span>
               <span className="font-mono tabular-nums">{teamPlayers.length} Players</span>
