@@ -130,7 +130,8 @@ export function SquadMatrixView({
               <Globe2 className="w-3.5 h-3.5 text-emerald-400" />
               <span>{activeDisplayTeam.type} Squad</span>
               <span aria-hidden="true">·</span>
-              <span>Captain: {activeDisplayTeam.captain}</span>
+              <span>Captain: {activeDisplayTeam.captainByFormat?.[format] || activeDisplayTeam.captain}</span>
+              {activeDisplayTeam.viceCaptainByFormat?.[format] && <><span aria-hidden="true">·</span><span>Vice-captain: {activeDisplayTeam.viceCaptainByFormat[format]}</span></>}
               <span aria-hidden="true">·</span>
               <span className="font-mono tabular-nums">{teamPlayers.length} Players</span>
             </div>
