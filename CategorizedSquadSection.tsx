@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { CricketFormat, InningsOrder, MatchTime, Player, Stadium, Team, WeatherCondition } from '../types/cricket';
-import { classifyPlayer, computePlayerPitchFit } from '../utils/pitchEngine';
+import { CricketFormat, InningsOrder, MatchTime, Player, Stadium, Team, WeatherCondition } from './cricket';
+import { classifyPlayer, computePlayerPitchFit } from './pitchEngine';
 import { PlayerAvatar } from './PlayerAvatar';
 
 interface CategorizedSquadSectionProps {
