@@ -4,7 +4,7 @@ import { Player } from './cricket';
 import { PlayerAvatar } from './PlayerAvatar';
 
 type SeriesFormat = 'ODI' | 'T20' | 'Test';
-type Squad = { team: string; players: string[] };
+type Squad = { team: string; players: string[]; captain?: string; viceCaptain?: string };
 type SeriesInfo = {
   id: string;
   title: string;
@@ -15,6 +15,7 @@ type SeriesInfo = {
   squads: Partial<Record<SeriesFormat, Squad[]>>;
   source: string;
   sourceLabel: string;
+  additionalSources?: { url: string; label: string }[];
 };
 
 const SERIES: SeriesInfo[] = [
@@ -26,15 +27,16 @@ const SERIES: SeriesInfo[] = [
     end: '2026-12-27',
     formats: ['ODI', 'T20'],
     source: 'https://www.icc-cricket.com/news/india-announce-white-ball-squads-for-sri-lanka-series',
-    sourceLabel: 'ICC squad announcement',
+    sourceLabel: 'India squad announcement',
+    additionalSources: [{ url: 'https://www.icc-cricket.com/news/sri-lanka-name-white-ball-squads-for-india-tour', label: 'Sri Lanka squad announcement' }],
     squads: {
       ODI: [
-        { team: 'India', players: ['Shubman Gill', 'Rohit Sharma', 'Virat Kohli', 'Shreyas Iyer', 'KL Rahul', 'Ishan Kishan', 'Ruturaj Gaikwad', 'Washington Sundar', 'Ravindra Jadeja', 'Nitish Kumar Reddy', 'Kuldeep Yadav', 'Jasprit Bumrah', 'Arshdeep Singh', 'Gurnoor Brar', 'Mohammed Siraj'] },
-        { team: 'Sri Lanka', players: ['Kusal Mendis', 'Pathum Nissanka', 'Avishka Fernando', 'Pavan Rathnayake', 'Kamindu Mendis', 'Janith Liyanage', 'Sonal Dinusha', 'Dasun Shanaka', 'Wanindu Hasaranga', 'Dunith Wellalage', 'Maheesh Theekshana', 'Dushmantha Chameera', 'Asitha Fernando', 'Dilshan Madushanka', 'Eshan Malinga'] },
+        { team: 'India', captain: 'Shubman Gill', viceCaptain: 'KL Rahul', players: ['Shubman Gill', 'Rohit Sharma', 'Virat Kohli', 'Shreyas Iyer', 'KL Rahul', 'Ishan Kishan', 'Ruturaj Gaikwad', 'Washington Sundar', 'Ravindra Jadeja', 'Nitish Kumar Reddy', 'Kuldeep Yadav', 'Jasprit Bumrah', 'Arshdeep Singh', 'Gurnoor Brar', 'Mohammed Siraj'] },
+        { team: 'Sri Lanka', captain: 'Kusal Mendis', players: ['Kusal Mendis', 'Pathum Nissanka', 'Avishka Fernando', 'Pavan Rathnayake', 'Kamindu Mendis', 'Janith Liyanage', 'Sonal Dinusha', 'Dasun Shanaka', 'Wanindu Hasaranga', 'Dunith Wellalage', 'Maheesh Theekshana', 'Dushmantha Chameera', 'Asitha Fernando', 'Dilshan Madushanka', 'Eshan Malinga'] },
       ],
       T20: [
-        { team: 'India', players: ['Shreyas Iyer', 'Abhishek Sharma', 'Vaibhav Sooryavanshi', 'Tilak Varma', 'Axar Patel', 'Shahbaz Ahmed', 'Naman Dhir', 'Shivam Dube', 'Ishan Kishan', 'Prabhsimran Singh', 'Varun Chakaravarthy', 'Arshdeep Singh', 'Prince Yadav', 'Mohammed Siraj', 'Gurnoor Brar'] },
-        { team: 'Sri Lanka', players: ['Kusal Mendis', 'Pathum Nissanka', 'Lahiru Udara', 'Sineth Jayawadena', 'Kamindu Mendis', 'Chamindu Wickramasinghe', 'Dasun Shanaka', 'Janith Liyanage', 'Vijayakanth Viyaskanth', 'Tharindu Rathnayake', 'Maheesh Theekshana', 'Dushmantha Chameera', 'Binura Fernando', 'Nuwan Thushara', 'Eshan Malinga'] },
+        { team: 'India', captain: 'Shreyas Iyer', viceCaptain: 'Tilak Varma', players: ['Shreyas Iyer', 'Abhishek Sharma', 'Vaibhav Sooryavanshi', 'Tilak Varma', 'Axar Patel', 'Shahbaz Ahmed', 'Naman Dhir', 'Shivam Dube', 'Ishan Kishan', 'Prabhsimran Singh', 'Varun Chakaravarthy', 'Arshdeep Singh', 'Prince Yadav', 'Mohammed Siraj', 'Gurnoor Brar'] },
+        { team: 'Sri Lanka', captain: 'Kusal Mendis', players: ['Kusal Mendis', 'Pathum Nissanka', 'Lahiru Udara', 'Sineth Jayawardena', 'Kamindu Mendis', 'Chamindu Wickramasinghe', 'Dasun Shanaka', 'Janith Liyanage', 'Vijayakanth Viyaskanth', 'Tharindu Rathnayake', 'Maheesh Theekshana', 'Dushmantha Chameera', 'Binura Fernando', 'Nuwan Thushara', 'Eshan Malinga'] },
       ],
     },
   },
@@ -49,8 +51,8 @@ const SERIES: SeriesInfo[] = [
     sourceLabel: 'ICC squad update',
     squads: {
       Test: [
-        { team: 'Australia', players: ['Pat Cummins', 'Scott Boland', 'Alex Carey', 'Jack Clayton', 'Cameron Green', 'Josh Hazlewood', 'Travis Head', 'Josh Inglis', 'Matthew Kuhnemann', 'Michael Neser', 'Matthew Renshaw', 'Steve Smith', 'Mitchell Starc', 'Mitchell Swepson', 'Jake Weatherald'] },
-        { team: 'New Zealand', players: ['Tom Latham', 'Tom Blundell', 'Devon Conway', 'Jacob Duffy', 'Matt Fisher', 'Dean Foxcroft', 'Matt Henry', 'Kyle Jamieson', 'Daryl Mitchell', 'Henry Nicholls', 'Will O’Rourke', 'Ajaz Patel', 'Glenn Phillips', 'Michael Rae', 'Rachin Ravindra', 'Nathan Smith', 'Will Young'] },
+        { team: 'Australia', captain: 'Pat Cummins', players: ['Pat Cummins', 'Scott Boland', 'Alex Carey', 'Jack Clayton', 'Cameron Green', 'Josh Hazlewood', 'Travis Head', 'Josh Inglis', 'Matthew Kuhnemann', 'Michael Neser', 'Matthew Renshaw', 'Steve Smith', 'Mitchell Starc', 'Mitchell Swepson', 'Jake Weatherald'] },
+        { team: 'New Zealand', captain: 'Tom Latham', players: ['Tom Latham', 'Tom Blundell', 'Devon Conway', 'Jacob Duffy', 'Matt Fisher', 'Dean Foxcroft', 'Matt Henry', 'Kyle Jamieson', 'Daryl Mitchell', 'Henry Nicholls', 'Will O’Rourke', 'Ajaz Patel', 'Glenn Phillips', 'Michael Rae', 'Rachin Ravindra', 'Nathan Smith', 'Will Young'] },
       ],
     },
   },
@@ -95,7 +97,7 @@ export function OngoingSeriesView({ players, onInspectPlayer, onAnalyzeSquad }: 
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-400">Live international calendar</p>
           <h1 className="mt-2 text-3xl font-black tracking-tight text-white">Ongoing Series</h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-400">Choose a live series, switch its format and open players from the officially announced squads for analysis.</p>
+          <p className="mt-2 max-w-2xl text-sm text-slate-400">Choose a listed live series, switch format and inspect published squad information.</p>
         </div>
         <div className="flex items-center gap-2 text-xs text-slate-400"><CalendarDays size={15} /> {ongoingSeries.length} series in progress</div>
       </div>
@@ -128,7 +130,7 @@ export function OngoingSeriesView({ players, onInspectPlayer, onAnalyzeSquad }: 
             <div className="border-b border-slate-800 p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div><h2 className="text-xl font-bold text-white">{activeSeries.title}</h2><p className="mt-1 text-xs text-slate-400">{activeSeries.subtitle}</p></div>
-                <a href={activeSeries.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-emerald-300 hover:text-emerald-200">{activeSeries.sourceLabel}<ExternalLink size={13} /></a>
+                <div className="flex flex-wrap gap-3"><a href={activeSeries.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-emerald-300 hover:text-emerald-200">{activeSeries.sourceLabel}<ExternalLink size={13} /></a>{activeSeries.additionalSources?.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-emerald-300 hover:text-emerald-200">{source.label}<ExternalLink size={13} /></a>)}</div>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
                 {activeSeries.formats.map((item) => <button key={item} onClick={() => { setFormat(item); setTeamIndex(0); setSearch(''); }} className={`rounded-lg px-4 py-2 text-xs font-bold ${format === item ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}>{item === 'T20' ? 'T20I' : item}</button>)}
@@ -139,7 +141,7 @@ export function OngoingSeriesView({ players, onInspectPlayer, onAnalyzeSquad }: 
               <div className="flex flex-wrap gap-2">
                 {squads.map((squad, index) => <button key={squad.team} onClick={() => setTeamIndex(index)} className={`rounded-lg px-3 py-2 text-xs font-semibold ${teamIndex === index ? 'bg-slate-100 text-slate-950' : 'bg-slate-800 text-slate-300'}`}>{squad.team}</button>)}
               </div>
-              <div className="flex items-center gap-2 text-xs text-slate-400"><Users size={14} /> {activeSquad?.players.length || 0} selected squad members</div>
+              <div className="flex flex-col items-end gap-1 text-xs text-slate-400"><span><Users size={14} className="inline mr-1" />{activeSquad?.players.length || 0} selected squad members</span>{activeSquad?.captain && <span className="text-slate-300">C: {activeSquad.captain}{activeSquad.viceCaptain ? ` · VC: ${activeSquad.viceCaptain}` : ""}</span>}</div>
             </div>
 
             <div className="p-4 sm:p-5">
