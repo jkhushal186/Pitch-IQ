@@ -167,6 +167,8 @@ export interface Team {
   accentColor: string;
   homeStadiumId: string;
   captain: string;
+  captainByFormat?: Partial<Record<CricketFormat, string>>;
+  viceCaptainByFormat?: Partial<Record<CricketFormat, string>>;
   auctionSummary?: string;
 }
 
