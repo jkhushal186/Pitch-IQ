@@ -61,7 +61,7 @@ export function getPlayerSituationalStats(
   const precomputed = player.situational?.[format];
   if (precomputed) return precomputed;
 
-  const st = player.statsVerified ? (player.stats[format] || player.stats.T20) : undefined;
+  const st = player.statsVerified ? (player.stats[format] || player.stats.T20) : { matches: 20, runs: 0, average: 0, strikeRate: 0, wickets: 0, economy: 0, bowlingAverage: 0 };
   const totalMatches = Math.max(2, st?.matches || 20);
   const seedA = hashSeed(`${player.id}-${format}-dn`) - 0.5;
   const seedB = hashSeed(`${player.id}-${format}-inn`) - 0.5;
