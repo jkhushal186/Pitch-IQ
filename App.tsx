@@ -86,7 +86,7 @@ export default function App() {
     [teams, selectedTeamId]
   );
 
-  const activeCaptain = selectedTeam.captainByFormat?.[format] || selectedTeam.captain;
+  const activeCaptain = selectedTeam.captainByFormat?.[format] || (selectedTeam.league === 'International' ? '' : selectedTeam.captain);
 
   const activeTeamSquad = useMemo(
     () => seriesAnalysisPlayers
