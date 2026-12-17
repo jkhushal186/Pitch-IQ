@@ -1,4 +1,4 @@
-import { Player, PlayerRole } from '../types/cricket';
+import { Player, PlayerRole } from './cricket';
 
 export interface PlayerInputSpec {
   teamId: string;
