@@ -1,4 +1,4 @@
-import { Stadium } from '../types/cricket';
+import { Stadium } from './cricket';
 
 export const GLOBAL_STADIUMS: Stadium[] = [
   {
