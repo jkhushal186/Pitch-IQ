@@ -12,7 +12,7 @@ import {
   SoilType,
   Stadium,
   WeatherCondition,
-} from '../types/cricket';
+} from './cricket';
 
 export function getSoilKey(soil: SoilType): keyof Player['soilAffinity'] {
   switch (soil) {
