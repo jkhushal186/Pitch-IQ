@@ -109,7 +109,7 @@ const SA20_PLAYER_SPECS: PlayerInputSpec[] = [
   // ================= DURBAN'S SUPER GIANTS =================
   { teamId: 'sa20-dsg', name: 'Jos Buttler', country: 'England', role: 'Wicketkeeper', bat: 'RHB', bowl: 'Does not bowl', jersey: 63, overseas: true, auctionTag: 'Marquee Signing', sr: 152.1, avg: 37.5, runs: 1340, matches: 42 },
   { teamId: 'sa20-dsg', name: 'Devon Conway', country: 'New Zealand', role: 'Opener', bat: 'LHB', bowl: 'Does not bowl', jersey: 88, overseas: true, auctionTag: 'Season 5 Buy', sr: 134.2, avg: 38.4, runs: 1080, matches: 34 },
-  { teamId: 'sa20-dsg', name: 'Kane Williamson', country: 'New Zealand', role: 'Top Order', bat: 'RHB', bowl: 'Right-arm offbreak', jersey: 22, overseas: true, auctionTag: 'Retained Core', sr: 129.0, avg: 36.2, runs: 760, matches: 26 },
+  { teamId: 'sa20-dsg', name: 'Noor Ahmad', country: 'Afghanistan', role: 'Wrist Spinner', bat: 'RHB', bowl: 'Left-arm wrist spin', overseas: true, auctionTag: 'Official Season 5 replacement signing' },
   { teamId: 'sa20-dsg', name: 'Heinrich Klaasen', country: 'South Africa', role: 'Wicketkeeper', bat: 'RHB', bowl: 'Does not bowl', jersey: 45, auctionTag: 'Wildcard', sr: 176.2, avg: 42.1, runs: 1180, matches: 36 },
   { teamId: 'sa20-dsg', name: 'Tony de Zorzi', country: 'South Africa', role: 'Top Order', bat: 'LHB', bowl: 'Does not bowl', jersey: 33, auctionTag: 'Retained Core', sr: 132.0, avg: 29.0, runs: 460, matches: 20 },
   { teamId: 'sa20-dsg', name: 'David Bedingham', country: 'South Africa', role: 'Middle Order', bat: 'RHB', bowl: 'Does not bowl', jersey: 7, auctionTag: 'Retained Core', sr: 139.0, avg: 31.0, runs: 420, matches: 18 },
