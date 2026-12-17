@@ -17,7 +17,7 @@ export default async function handler(req: any, res: any) {
       return { page, score };
     }).sort((a, b) => b.score - a.score);
     const image = ranked.find(item => item.score >= 10)?.page?.imageinfo?.[0]?.thumburl || ranked.find(item => item.score >= 10)?.page?.imageinfo?.[0]?.url;
-    if (!image || !/^https:\\/\\//i.test(image)) return res.status(404).json({ error: 'Matching stadium photograph not found' });
+    if (!image || !/^https:\/\//i.test(image)) return res.status(404).json({ error: 'Matching stadium photograph not found' });
     res.setHeader('Cache-Control', 'public, s-maxage=604800, stale-while-revalidate=2592000');
     return res.redirect(302, image);
   } catch {
