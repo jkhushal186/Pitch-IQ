@@ -151,7 +151,7 @@ export function OngoingSeriesView({ players, onInspectPlayer }: OngoingSeriesVie
                   const player = playerLookup.get(normalize(name));
                   return (
                     <button key={name} disabled={!player} onClick={() => player && onInspectPlayer(player)} className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors ${player ? 'border-slate-800 bg-slate-950/70 hover:border-emerald-400/60' : 'cursor-not-allowed border-slate-800/60 bg-slate-950/30 opacity-60'}`}>
-                      {player ? <PlayerAvatar player={player} size="sm" /> : <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-bold text-slate-400">{name.split(' ').map(part => part[0]).join('').slice(0, 2)}</span>}
+                      {player ? <PlayerAvatar name={player.name} wikiSlug={player.wikiSlug} jerseyNumber={player.jerseyNumber} size="sm" /> : <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-bold text-slate-400">{name.split(' ').map(part => part[0]).join('').slice(0, 2)}</span>}
                       <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-white">{name}</span><span className="mt-0.5 block text-[10px] text-slate-500">{player ? 'Open player analysis' : 'Player profile not in database yet'}</span></span>
                       {player && <ChevronRight size={15} className="text-emerald-400" />}
                     </button>
