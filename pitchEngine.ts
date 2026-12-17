@@ -61,8 +61,8 @@ export function getPlayerSituationalStats(
   const precomputed = player.situational?.[format];
   if (precomputed) return precomputed;
 
-  const st = player.stats[format] || player.stats.T20;
-  const totalMatches = Math.max(2, st.matches || 20);
+  const st = player.statsVerified ? (player.stats[format] || player.stats.T20) : undefined;
+  const totalMatches = Math.max(2, st?.matches || 20);
   const seedA = hashSeed(`${player.id}-${format}-dn`) - 0.5;
   const seedB = hashSeed(`${player.id}-${format}-inn`) - 0.5;
 
@@ -373,7 +373,7 @@ export function computePlayerPitchFit(
     if (matchTime === 'Night' && weather === 'Dew-Heavy Night') conditionBonus += 1.5;
   }
 
-  const fmtStats = player.stats[format];
+  const fmtStats = player.statsVerified ? player.stats[format] : undefined;
   let skillScore = 82;
   if (fmtStats) {
     if (isSpinner || isPacer) {
