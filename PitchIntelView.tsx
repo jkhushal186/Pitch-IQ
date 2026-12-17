@@ -110,6 +110,8 @@ export function PitchIntelView({
   const [roleGroup, setRoleGroup] = useState<
     'All' | 'BatLHB' | 'BatRHB' | 'AllRounder' | 'Pace' | 'Spin'
   >('All');
+  const [pitchMapType, setPitchMapType] = useState<'Pace' | 'Spin'>('Pace');
+  const [selectedLength, setSelectedLength] = useState<'Yorker' | 'Full' | 'Good length' | 'Short' | 'Bouncer'>('Good length');
 
   const filteredStadiums = stadiums.filter((s) => {
     const matchesRegion = regionFilter === 'All' || s.region === regionFilter;
@@ -437,6 +439,79 @@ export function PitchIntelView({
           </div>
         </div>
       </div>
+
+      <section className="rounded-2xl border border-sky-400/25 bg-gradient-to-br from-[#0b1723]/95 to-[#07101b]/95 p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="text-[10px] uppercase tracking-[0.2em] text-sky-300 font-semibold flex items-center gap-2">
+              <Compass className="w-3.5 h-3.5" /> Pitch movement lab
+            </div>
+            <h2 className="text-lg font-bold text-white mt-1">3D pitch map · bowling length zones</h2>
+            <p className="text-[11px] text-slate-400 mt-1">{selectedStadium.name} · {activeStrip.name} · {format}</p>
+          </div>
+          <div className="flex rounded-lg bg-black/40 border border-white/10 p-1">
+            {(['Pace', 'Spin'] as const).map((type) => (
+              <button key={type} type="button" onClick={() => setPitchMapType(type)}
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${pitchMapType === type ? 'bg-sky-300 text-slate-950' : 'text-slate-300 hover:text-white'}`}>
+                {type}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 items-center">
+          <div className="lg:col-span-3 rounded-xl border border-white/10 bg-[#07101a] p-3 sm:p-4">
+            <div className="text-[10px] text-slate-400 text-center mb-2">BOWLER END</div>
+            <div className="mx-auto max-w-[420px] py-3">
+              <div className="relative mx-auto w-[72%] h-[260px] sm:h-[290px]"
+                style={{ perspective: '850px' }}>
+                <div className="absolute inset-0 rounded-[42%] border border-emerald-200/20 bg-gradient-to-b from-[#245c43] to-[#102d25]"
+                  style={{ transform: 'rotateX(18deg) scaleX(1.12)' }} />
+                <div className="absolute inset-x-[17%] top-2 bottom-2 flex flex-col overflow-hidden rounded-md border-2 border-amber-100/60 shadow-[0_12px_35px_rgba(0,0,0,.45)]"
+                  style={{ transform: 'perspective(650px) rotateX(7deg)' }}>
+                  {([
+                    { id: 'Yorker', label: 'YORKER', hint: 'At the base of stumps', tone: 'bg-rose-500/55' },
+                    { id: 'Full', label: 'FULL', hint: 'Full / half-volley', tone: 'bg-amber-400/50' },
+                    { id: 'Good length', label: 'GOOD LENGTH', hint: 'Stock length area', tone: 'bg-emerald-400/50' },
+                    { id: 'Short', label: 'SHORT', hint: 'Back of a length', tone: 'bg-sky-400/50' },
+                    { id: 'Bouncer', label: 'BOUNCER', hint: 'Short-pitched', tone: 'bg-violet-400/50' },
+                  ] as const).map((zone) => (
+                    <button key={zone.id} type="button" onClick={() => setSelectedLength(zone.id)}
+                      className={`relative flex-1 border-b border-white/30 px-1 flex flex-col items-center justify-center transition-all ${zone.tone} ${selectedLength === zone.id ? 'ring-2 ring-inset ring-white brightness-125' : 'opacity-75 hover:opacity-100'}`}>
+                      <span className="text-[10px] sm:text-xs font-black tracking-wider text-white drop-shadow">{zone.label}</span>
+                      <span className="text-[8px] sm:text-[9px] text-white/90">{zone.hint}</span>
+                      {selectedLength === zone.id && <span className="absolute right-1 top-1 text-[8px] text-white">SELECTED</span>}
+                    </button>
+                  ))}
+                </div>
+                <div className="absolute -left-8 top-1/2 -translate-y-1/2 -rotate-90 text-[8px] tracking-widest text-slate-400">PITCH LENGTH</div>
+              </div>
+            </div>
+            <div className="text-[10px] text-slate-400 text-center mt-1">BATTER END · Select any zone to inspect it</div>
+          </div>
+          <div className="lg:col-span-2 space-y-3">
+            <div className="rounded-xl border border-white/10 bg-black/25 p-4">
+              <div className="text-[10px] uppercase tracking-widest text-slate-400">Selected delivery zone</div>
+              <div className="text-xl font-bold text-white mt-1">{selectedLength}</div>
+              <div className="text-xs text-sky-200 mt-1">{pitchMapType} bowling · {activeStrip.soilType}</div>
+              <div className="mt-4 space-y-3">
+                {[
+                  { label: pitchMapType === 'Pace' ? 'Bounce / carry' : 'Turn / grip', value: pitchMapType === 'Pace' ? activeStrip.bounceIndex : activeStrip.turnIndex },
+                  { label: pitchMapType === 'Pace' ? 'Seam / swing support' : 'Surface hold', value: pitchMapType === 'Pace' ? activeStrip.swingIndex : Math.round((activeStrip.turnIndex + (100 - activeStrip.battingTrueIndex)) / 2) },
+                  { label: 'Batting true index', value: activeStrip.battingTrueIndex },
+                ].map((metric) => (
+                  <div key={metric.label}>
+                    <div className="flex justify-between text-[11px] mb-1"><span className="text-slate-300">{metric.label}</span><span className="font-mono text-white">{metric.value}/100</span></div>
+                    <div className="h-1.5 rounded-full bg-white/10 overflow-hidden"><div className="h-full rounded-full bg-sky-400" style={{ width: `${Math.max(0, Math.min(100, metric.value))}%` }} /></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="rounded-lg border border-amber-300/20 bg-amber-300/5 px-3 py-2.5 text-[11px] text-amber-100/90 leading-relaxed">
+              Venue-condition model only. These indices describe the selected strip's surface profile; they are not delivery-level wicket, run or batter-response records. Verified ball-by-ball data will be needed for actual outcomes by length.
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-[#090F1A]/48 backdrop-blur-xl border border-white/12">
         <div className="flex flex-wrap items-center gap-4">
