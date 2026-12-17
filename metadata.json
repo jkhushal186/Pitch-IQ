@@ -1,0 +1,8 @@
+{
+  "name": "PitchIQ — Cricket Pitch & Playing XI Studio",
+  "description": "Global cricket stadium soil, weather, and player matchup analytics with AI Playing XI selection, interactive ground animation, and voiced broadcast video export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
