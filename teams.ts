@@ -10,7 +10,9 @@ export const GLOBAL_TEAMS: Team[] = [
     primaryColor: '#1D4ED8',
     accentColor: '#F59E0B',
     homeStadiumId: 'wankhede-mumbai',
-    captain: 'Suryakumar Yadav',
+    captain: 'Shreyas Iyer',
+    captainByFormat: { T20: 'Shreyas Iyer', ODI: 'Shubman Gill' },
+    viceCaptainByFormat: { T20: 'Tilak Varma', ODI: 'KL Rahul' },
   },
   {
     id: 'australia',
