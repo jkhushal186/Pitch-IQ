@@ -21,8 +21,8 @@ import {
   Stadium,
   Team,
   WeatherCondition,
-} from '../cricket';
-import { getPlayerSituationalStats } from '../pitchEngine';
+} from './cricket';
+import { getPlayerSituationalStats } from './pitchEngine';
 import { PlayerAvatar } from './PlayerAvatar';
 import { TeamLogo } from './TeamLogo';
 
