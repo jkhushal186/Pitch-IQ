@@ -1667,14 +1667,18 @@ export const INITIAL_PLAYERS: Player[] = [
   },
 ];
 
-// International-format retirement status. Franchise T20 leagues remain eligible.
+// International retirement eligibility. These flags apply only to international squads;
+// franchise T20 competitions remain unaffected.
 const INTERNATIONAL_FORMAT_RETIREMENTS: Record<string, CricketFormat[]> = {
   'Virat Kohli': ['T20', 'Test'],
-  'Ravindra Jadeja': ['T20', 'Test'],
-  'Kane Williamson': ['T20'],
-  'Steve Smith': ['T20'],
+  'Ravindra Jadeja': ['T20'],
+  'Kane Williamson': ['T20', 'ODI', 'Test'],
+  'Steve Smith': ['ODI'],
+  'Glenn Maxwell': ['T20', 'ODI', 'Test'],
   'Mitchell Starc': ['T20'],
-  'Quinton de Kock': ['ODI', 'Test'],
+  'Quinton de Kock': ['Test'],
+  'Heinrich Klaasen': ['T20', 'ODI', 'Test'],
+  'Marcus Stoinis': ['ODI'],
 };
 INITIAL_PLAYERS.forEach((player) => {
   const retiredFormats = INTERNATIONAL_FORMAT_RETIREMENTS[player.name];
