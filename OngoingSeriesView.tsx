@@ -59,11 +59,12 @@ const SERIES: SeriesInfo[] = [
 interface OngoingSeriesViewProps {
   players: Player[];
   onInspectPlayer: (player: Player) => void;
+  onAnalyzeSquad: (teamName: string, format: SeriesFormat, squadPlayers: Player[]) => void;
 }
 
 const normalize = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').replace(/[^a-z0-9]/g, '');
 
-export function OngoingSeriesView({ players, onInspectPlayer }: OngoingSeriesViewProps) {
+export function OngoingSeriesView({ players, onInspectPlayer, onAnalyzeSquad }: OngoingSeriesViewProps) {
   const today = new Date();
   const ongoingSeries = useMemo(
     () => SERIES.filter((series) => today >= new Date(series.start + 'T00:00:00') && today <= new Date(series.end + 'T23:59:59')),
@@ -145,6 +146,20 @@ export function OngoingSeriesView({ players, onInspectPlayer }: OngoingSeriesVie
               <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div><h3 className="font-bold text-white">{activeSquad?.team} · {format === 'T20' ? 'T20I' : format} squad</h3><p className="mt-1 text-xs text-slate-400">{matchedCount} of {activeSquad?.players.length || 0} players have an existing PitchIQ profile.</p></div>
                 <div className="relative w-full sm:max-w-xs"><Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search selected squad" className="w-full rounded-lg border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-sm text-white outline-none focus:border-emerald-400" /></div>
+              </div>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-3">
+                <div>
+                  <p className="text-sm font-bold text-white">Analyze this series squad</p>
+                  <p className="mt-1 text-xs text-slate-400">Open the full PitchIQ match analysis using available profiles from this selected squad.</p>
+                </div>
+                <button
+                  type="button"
+                  disabled={!activeSquad || matchedCount === 0}
+                  onClick={() => activeSquad && onAnalyzeSquad(activeSquad.team, format, activeSquad.players.map((name) => playerLookup.get(normalize(name))).filter((player): player is Player => Boolean(player)))}
+                  className="rounded-lg bg-emerald-400 px-4 py-2.5 text-xs font-black text-slate-950 transition-colors hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Analyze {activeSquad?.team || 'Squad'} <ChevronRight size={14} className="ml-1 inline" />
+                </button>
               </div>
               <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                 {visibleNames.map((name) => {
