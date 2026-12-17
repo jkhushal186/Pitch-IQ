@@ -20,12 +20,12 @@ import {
   Stadium,
   Team,
   WeatherCondition,
-} from '../cricket';
+} from './cricket';
 import {
   classifyPlayer,
   computePlayerPitchFit,
   evaluatePlayerAcrossStrips,
-} from '../pitchEngine';
+} from './pitchEngine';
 import { PlayerAvatar } from './PlayerAvatar';
 import { TeamLogo } from './TeamLogo';
 
