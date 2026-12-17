@@ -95,8 +95,22 @@ export default function App() {
   );
 
   const handleAnalyzeSeriesSquad = (teamName: string, seriesFormat: CricketFormat, squadPlayers: Player[]) => {
-    const internationalTeam = teams.find((team) => team.name.toLowerCase() === teamName.toLowerCase() && team.league === 'International');
-    if (!internationalTeam || squadPlayers.length === 0) return;
+    if (squadPlayers.length === 0) return;
+    let internationalTeam = teams.find((team) => team.name.toLowerCase() === teamName.toLowerCase() && team.league === 'International');
+    if (!internationalTeam) {
+      internationalTeam = {
+        id: `series-${teamName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+        name: teamName,
+        shortCode: teamName.slice(0, 3).toUpperCase(),
+        type: 'International',
+        league: 'International',
+        primaryColor: '#0f766e',
+        accentColor: '#5eead4',
+        homeStadiumId: selectedStadium.id,
+        captain: squadPlayers[0].name,
+      };
+      setTeams((current) => [...current.filter((team) => team.id !== internationalTeam!.id), internationalTeam!]);
+    }
     setSeriesAnalysisPlayers(squadPlayers);
     setSelectedTeamId(internationalTeam.id);
     setFormat(seriesFormat);
