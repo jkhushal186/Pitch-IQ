@@ -1,4 +1,5 @@
-import { X, ShieldCheck, AlertTriangle, Sun, Moon } from 'lucide-react';
+import { useState } from 'react';
+import { X, ShieldCheck, AlertTriangle, Sun, Moon, Activity } from 'lucide-react';
 import {
   CricketFormat,
   InningsOrder,
@@ -64,6 +65,8 @@ export function PlayerDetailModal({
   const cls = classifyPlayer(player);
   const isBowlerFocus = cls.category === 'Bowler';
   const sit = fit.situational;
+  const [scoutBowlingType, setScoutBowlingType] = useState<'Pace' | 'Spin'>('Pace');
+  const [scoutTime, setScoutTime] = useState<'Day' | 'Night'>(matchTime);
 
   return (
     <div
@@ -118,6 +121,60 @@ export function PlayerDetailModal({
         </div>
 
         <div className="p-6 space-y-6">
+          <section className="rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-[#0b1820]/90 to-[#07101b]/90 p-4 sm:p-5 space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div className="text-[10px] uppercase tracking-[0.2em] text-emerald-300 font-semibold flex items-center gap-2"><Activity className="w-3.5 h-3.5" /> Batter movement lab</div>
+                <h3 className="text-lg font-bold text-white mt-1">3D scoring & dismissal map</h3>
+                <p className="text-[11px] text-slate-400 mt-1">Ground-direction view · {player.name}</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <div className="flex rounded-lg bg-black/40 border border-white/10 p-1">
+                  {(['Pace','Spin'] as const).map(type => <button key={type} type="button" onClick={() => setScoutBowlingType(type)} className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${scoutBowlingType === type ? 'bg-emerald-400 text-slate-950' : 'text-slate-300 hover:text-white'}`}>{type}</button>)}
+                </div>
+                <div className="flex rounded-lg bg-black/40 border border-white/10 p-1">
+                  {(['Day','Night'] as const).map(time => <button key={time} type="button" onClick={() => setScoutTime(time)} className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${scoutTime === time ? 'bg-amber-300 text-slate-950' : 'text-slate-300 hover:text-white'}`}>{time}</button>)}
+                </div>
+              </div>
+            </div>
+            <div className={`relative overflow-hidden rounded-xl border border-white/10 p-2 sm:p-4 ${scoutTime === 'Night' ? 'bg-[#071326]' : 'bg-[#172b25]'}`}>
+              <div className="absolute inset-0 opacity-30" style={{background: scoutTime === 'Night' ? 'radial-gradient(circle at 50% 5%, #315c91, transparent 55%)' : 'radial-gradient(circle at 50% 5%, #c59a4c, transparent 60%)'}} />
+              <div className="relative mx-auto max-w-[620px] aspect-[1.35/1] flex items-center justify-center">
+                <div className="w-[88%] h-[72%] relative" style={{transform:'perspective(700px) rotateX(48deg) rotateZ(0deg)', transformStyle:'preserve-3d'}}>
+                  <svg viewBox="0 0 600 430" className="w-full h-full overflow-visible" role="img" aria-label="Illustrative 3D cricket ground showing batting directions">
+                    <defs>
+                      <radialGradient id="fieldGrass"><stop offset="0%" stopColor={scoutTime === 'Night' ? '#39785e' : '#78a96b'}/><stop offset="100%" stopColor={scoutTime === 'Night' ? '#123d32' : '#285b3d'}/></radialGradient>
+                      <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                    </defs>
+                    <ellipse cx="300" cy="215" rx="278" ry="195" fill="url(#fieldGrass)" stroke="#b7d6a0" strokeOpacity=".75" strokeWidth="3"/>
+                    <ellipse cx="300" cy="215" rx="218" ry="150" fill="none" stroke="#d8e9c9" strokeOpacity=".35" strokeDasharray="5 7" strokeWidth="2"/>
+                    <path d="M300 22 L300 408 M22 215 L578 215 M105 78 L495 352 M495 78 L105 352" stroke="#d9e8d0" strokeOpacity=".18" strokeWidth="1.5"/>
+                    <ellipse cx="300" cy="215" rx="54" ry="25" fill="#c8ad7c" stroke="#f1d7a4" strokeWidth="2"/>
+                    <path d="M276 202 L324 202 L324 228 L276 228 Z" fill="#d6bd91" stroke="#fff0c9" strokeWidth="1.5"/>
+                    <path d="M300 215 Q230 155 142 115" fill="none" stroke="#67e8f9" strokeWidth="5" strokeLinecap="round" strokeDasharray="9 8" className="animate-pulse"/>
+                    <path d="M300 215 Q390 160 475 115" fill="none" stroke="#fbbf24" strokeWidth="5" strokeLinecap="round" strokeDasharray="8 9" className="animate-pulse"/>
+                    <path d="M300 215 Q390 265 440 340" fill="none" stroke="#fb7185" strokeWidth="4" strokeLinecap="round" strokeDasharray="4 8"/>
+                    <circle cx="142" cy="115" r="9" fill="#67e8f9" filter="url(#glow)"/>
+                    <circle cx="475" cy="115" r="9" fill="#fbbf24" filter="url(#glow)"/>
+                    <circle cx="440" cy="340" r="8" fill="#fb7185" filter="url(#glow)"/>
+                    <circle cx="300" cy="215" r="7" fill="#fff"/>
+                    <g fill="#fff" fontSize="13" fontWeight="600" textAnchor="middle">
+                      <text x="142" y="96">Scoring</text><text x="475" y="96">Scoring</text><text x="440" y="365">Dismissal</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div className="relative flex flex-wrap justify-center gap-x-5 gap-y-2 text-[10px] text-slate-200">
+                <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-cyan-300"/> Scoring direction</span>
+                <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-amber-300"/> Scoring direction</span>
+                <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-rose-400"/> Dismissal direction</span>
+              </div>
+            </div>
+            <div className="rounded-lg border border-amber-300/20 bg-amber-300/5 px-3 py-2.5 text-[11px] text-amber-100/90 leading-relaxed">
+              Preview visualization only. {scoutBowlingType} / {scoutTime} filters are ready; player-specific shot, miss and dismissal locations will populate after verified ball-by-ball commentary is connected. These sample paths are not this batter's recorded data.
+            </div>
+          </section>
+
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-black/30 border border-white/12">
             <div>
               <div className="text-xs text-slate-300">Venue Pitch Fit</div>
