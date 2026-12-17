@@ -492,7 +492,7 @@ export function buildInstantPlayingXI(
   matchTime: MatchTime = 'Night',
   inningsOrderOverride?: InningsOrder
 ): MatchAnalysisResult {
-  const maxOverseas = league === 'IPL' ? 3 : undefined;
+  const maxOverseas = league === 'IPL' || league === 'SA20' ? 4 : undefined;
   const inningsOrder: InningsOrder =
     inningsOrderOverride ?? (tossDecision === 'Bat First' ? 'Batting 1st' : 'Batting 2nd');
 
@@ -684,7 +684,7 @@ export function buildInstantPlayingXI(
           playerId: twelfth.player.id,
           name: twelfth.player.name,
           reason: `High-impact tactical sub (${twelfth.fit.overallScore}/100 pitch fit${
-            maxOverseas !== undefined && overseasCount >= maxOverseas ? ' · Domestic sub under 3-OS cap' : ''
+            maxOverseas !== undefined && overseasCount >= maxOverseas ? ' · Domestic sub under 4-OS cap' : ''
           }) ready if ${
             tossDecision === 'Bat First' ? 'extra bowling cover' : 'late chase firepower'
           } is required.`,
