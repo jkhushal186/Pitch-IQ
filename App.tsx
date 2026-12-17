@@ -43,6 +43,7 @@ export default function App() {
   const [opponentName, setOpponentName] = useState<string>('Australia');
 
   const [players, setPlayers] = useState<Player[]>(ALL_INITIAL_PLAYERS);
+  const [seriesAnalysisPlayers, setSeriesAnalysisPlayers] = useState<Player[] | null>(null);
   const [format, setFormat] = useState<CricketFormat>('T20');
   const [weather, setWeather] = useState<WeatherCondition>(GLOBAL_STADIUMS[0].defaultWeather);
   const [matchTime, setMatchTime] = useState<MatchTime>('Night');
@@ -86,10 +87,22 @@ export default function App() {
   );
 
   const activeTeamSquad = useMemo(
-    () => players.filter((p) => p.teamId === selectedTeam.id &&
-      (selectedTeam.league !== 'International' || !p.retiredFormats?.includes(format))),
-    [players, selectedTeam.id, selectedTeam.league, format]
+    () => seriesAnalysisPlayers
+      ? seriesAnalysisPlayers.filter((p) => !p.retiredFormats?.includes(format))
+      : players.filter((p) => p.teamId === selectedTeam.id &&
+          (selectedTeam.league !== 'International' || !p.retiredFormats?.includes(format))),
+    [players, selectedTeam.id, selectedTeam.league, format, seriesAnalysisPlayers]
   );
+
+  const handleAnalyzeSeriesSquad = (teamName: string, seriesFormat: CricketFormat, squadPlayers: Player[]) => {
+    const internationalTeam = teams.find((team) => team.name.toLowerCase() === teamName.toLowerCase() && team.league === 'International');
+    if (!internationalTeam || squadPlayers.length === 0) return;
+    setSeriesAnalysisPlayers(squadPlayers);
+    setSelectedTeamId(internationalTeam.id);
+    setFormat(seriesFormat);
+    setOpponentName(teamName === 'India' ? 'Sri Lanka' : 'India');
+    setActiveTab('ground');
+  };
 
   const analysisKey = `${selectedTeam.id}::${selectedStadium.id}::${activeStrip.id}::${format}::${weather}::${matchTime}::${tossDecision}::${opponentName}`;
 
@@ -473,7 +486,11 @@ export default function App() {
         )}
 
         {activeTab === 'series' && (
-          <OngoingSeriesView players={players} onInspectPlayer={setInspectedPlayer} />
+          <OngoingSeriesView
+            players={players}
+            onInspectPlayer={setInspectedPlayer}
+            onAnalyzeSquad={handleAnalyzeSeriesSquad}
+          />
         )}
 
         {activeTab === 'squad' && (
