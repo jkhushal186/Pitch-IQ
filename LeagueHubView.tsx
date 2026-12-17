@@ -10,8 +10,8 @@ import {
   Stadium,
   Team,
   WeatherCondition,
-} from '../cricket';
-import { buildInstantPlayingXI, resolveStadiumWithStrip } from '../pitchEngine';
+} from './cricket';
+import { buildInstantPlayingXI, resolveStadiumWithStrip } from './pitchEngine';
 import { CategorizedSquadSection } from './CategorizedSquadSection';
 import { PlayerAvatar } from './PlayerAvatar';
 import { TeamLogo } from './TeamLogo';
