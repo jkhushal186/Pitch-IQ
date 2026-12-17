@@ -138,19 +138,10 @@ export function LeagueHubView({
     inningsOrder === 'Batting 1st' ? 'Bat First' : 'Bowl First', league, matchTime, inningsOrder
   ) : null, [opponentTeam, opponentSquad, activeVenue, weather, league, matchTime, inningsOrder]);
 
-  const squadMetrics = (squad: Player[]) => ({
-    runs: squad.reduce((sum, p) => sum + (p.stats.T20?.runs || 0), 0),
-    wickets: squad.reduce((sum, p) => sum + (p.stats.T20?.wickets || 0), 0),
-    avg: squad.length ? squad.reduce((sum, p) => sum + (p.stats.T20?.average || 0), 0) / squad.length : 0,
-    strikeRate: squad.length ? squad.reduce((sum, p) => sum + (p.stats.T20?.strikeRate || 0), 0) / squad.length : 0,
-    economy: squad.filter(p => p.stats.T20?.economy > 0).length ? squad.filter(p => p.stats.T20?.economy > 0).reduce((sum,p) => sum + p.stats.T20.economy,0) / squad.filter(p => p.stats.T20?.economy > 0).length : 0,
-  });
-  const activeMetrics = squadMetrics(franchiseSquad);
-  const opponentMetrics = squadMetrics(opponentSquad);
   const scoutPlayer = opponentSquad.find((p) => p.id === scoutPlayerId) || opponentSquad[0] || null;
   const opponentBowlers = franchiseSquad.filter((p) =>
     p.bowlingStyle && !/^(none|n\/a|not applicable)$/i.test(p.bowlingStyle)
-  ).sort((a, b) => (b.stats.T20?.wickets || 0) - (a.stats.T20?.wickets || 0)).slice(0, 5);
+  ).slice(0, 5);
   const phaseEntries = scoutPlayer ? Object.entries(scoutPlayer.phaseImpact) as [string, number][] : [];
   const strongestPhase = phaseEntries.sort((a, b) => b[1] - a[1])[0];
 
@@ -539,13 +530,13 @@ export function LeagueHubView({
             <select value={opponentTeam.id} onChange={e => setOpponentTeamId(e.target.value)} className="w-full sm:w-64 bg-black/40 border border-white/15 rounded-lg px-3 py-2.5 text-sm text-white"><option value="" className="bg-[#090F1A]">Select opponent</option>{leagueTeams.filter(t => t.id !== activeFranchise.id).map(t => <option key={t.id} value={t.id} className="bg-[#090F1A]">{t.name}</option>)}</select>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {[{team:activeFranchise,metrics:activeMetrics,xi:bestXIPreview},{team:opponentTeam,metrics:opponentMetrics,xi:opponentXIPreview}].map(({team,metrics,xi}) => <div key={team.id} className="rounded-xl bg-black/25 border border-white/10 p-4 space-y-3">
+            {[{team:activeFranchise,xi:bestXIPreview},{team:opponentTeam,xi:opponentXIPreview}].map(({team,xi}) => <div key={team.id} className="rounded-xl bg-black/25 border border-white/10 p-4 space-y-3">
               <div className="flex items-center justify-between"><div className="font-semibold text-white">{team.name}</div><span className="text-xs text-emerald-300 font-mono">XI fit {Math.round(xi.playingXI.reduce((s,p)=>s+p.pitchFitScore,0)/Math.max(1,xi.playingXI.length))}/100</span></div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">{[{label:'Squad runs',value:metrics.runs.toLocaleString()},{label:'Squad wickets',value:metrics.wickets.toLocaleString()},{label:'Avg / player',value:metrics.avg.toFixed(1)},{label:'SR / player',value:metrics.strikeRate.toFixed(1)},{label:'Bowling econ',value:metrics.economy.toFixed(2)},{label:'XI par score',value:xi.expectedParScore}].map(m=><div key={m.label} className="rounded-lg bg-white/5 p-2"><div className="text-[10px] text-slate-400">{m.label}</div><div className="text-sm font-bold text-white tabular-nums">{m.value}</div></div>)}</div>
+              <div className="grid grid-cols-2 gap-2">{[{label:'XI pitch-fit average',value:Math.round(xi.playingXI.reduce((s,p)=>s+p.pitchFitScore,0)/Math.max(1,xi.playingXI.length))+'/100'},{label:'Modelled par score',value:xi.expectedParScore}].map(m=><div key={m.label} className="rounded-lg bg-white/5 p-2"><div className="text-[10px] text-slate-400">{m.label}</div><div className="text-sm font-bold text-white tabular-nums">{m.value}</div></div>)}</div>
               <div className="space-y-1"><div className="text-[10px] uppercase tracking-wider text-slate-400">Projected XI · pitch fit</div>{xi.playingXI.map(p=><div key={p.playerId} className="flex justify-between gap-2 text-xs py-1 border-b border-white/5"><span className="text-slate-200 truncate">{p.order}. {p.name} · {p.role}</span><span className="font-mono text-emerald-300">{p.pitchFitScore}</span></div>)}</div>
             </div>)}
           </div>
-          <p className="text-[10px] text-slate-500">Comparison uses the squad T20 figures currently stored in PitchIQ and each player's modelled fit for the selected venue, strip, weather and innings scenario. It is not verified batter-vs-bowler head-to-head data.</p>
+          <p className="text-[10px] text-slate-500">Official squad career statistics are not verified in this dataset, so squad runs, averages, strike rates and wickets are intentionally hidden. Pitch-fit and par score are PitchIQ model outputs, not official performance stats.</p>
         </section>
       )}
 
@@ -571,12 +562,10 @@ export function LeagueHubView({
                   <div><h3 className="text-lg font-bold text-white">{scoutPlayer.name}</h3><p className="text-xs text-slate-400">{scoutPlayer.role} · {scoutPlayer.battingStyle} batter · {scoutPlayer.bowlingStyle || 'No bowling style listed'}</p></div>
                   <button type="button" onClick={() => onInspectPlayer(scoutPlayer)} className="text-xs text-emerald-300 hover:underline">Full player profile ↗</button>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {[{label:'T20 runs',value:scoutPlayer.stats.T20?.runs ?? '—'},{label:'Average',value:scoutPlayer.stats.T20?.average?.toFixed(1) ?? '—'},{label:'Strike rate',value:scoutPlayer.stats.T20?.strikeRate?.toFixed(1) ?? '—'},{label:'Dismissals / wkts',value:scoutPlayer.stats.T20?.wickets ?? '—'}].map(x => <div key={x.label} className="rounded-lg bg-white/5 p-2"><div className="text-[10px] text-slate-400">{x.label}</div><div className="text-sm font-bold text-white tabular-nums">{x.value}</div></div>)}
-                </div>
+                <div className="rounded-lg border border-amber-400/20 bg-amber-400/5 p-3 text-xs text-amber-100">{scoutPlayer.statsVerified ? 'Verified T20 career figures are available in the full player profile.' : 'Verified T20 career statistics are not available for this player in PitchIQ yet; no estimated figures are shown.'}</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div><div className="text-[10px] uppercase tracking-wider text-emerald-300 mb-2">Recorded strengths</div>{scoutPlayer.strengths?.length ? scoutPlayer.strengths.map((x,i)=><div key={i} className="text-xs text-slate-200 py-1">+ {x}</div>) : <p className="text-xs text-slate-500">No strength notes stored.</p>}</div>
-                  <div><div className="text-[10px] uppercase tracking-wider text-rose-300 mb-2">Recorded weaknesses</div>{scoutPlayer.weaknesses?.length ? scoutPlayer.weaknesses.map((x,i)=><div key={i} className="text-xs text-slate-200 py-1">− {x}</div>) : <p className="text-xs text-slate-500">No weakness notes stored.</p>}</div>
+                  <div><div className="text-[10px] uppercase tracking-wider text-emerald-300 mb-2">Role-based strengths · model-generated</div>{scoutPlayer.strengths?.length ? scoutPlayer.strengths.map((x,i)=><div key={i} className="text-xs text-slate-200 py-1">+ {x}</div>) : <p className="text-xs text-slate-500">No strength notes stored.</p>}</div>
+                  <div><div className="text-[10px] uppercase tracking-wider text-rose-300 mb-2">Potential limitations · model-generated</div>{scoutPlayer.weaknesses?.length ? scoutPlayer.weaknesses.map((x,i)=><div key={i} className="text-xs text-slate-200 py-1">− {x}</div>) : <p className="text-xs text-slate-500">No weakness notes stored.</p>}</div>
                 </div>
               </div>
               <div className="rounded-xl bg-black/25 border border-white/10 p-4 space-y-3">
