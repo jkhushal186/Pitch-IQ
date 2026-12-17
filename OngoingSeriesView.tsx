@@ -4,7 +4,7 @@ import { Player } from './cricket';
 import { PlayerAvatar } from './PlayerAvatar';
 
 type SeriesFormat = 'ODI' | 'T20' | 'Test';
-type Squad = { team: string; players: string[]; captain?: string; viceCaptain?: string };
+type Squad = { team: string; players: string[]; captain?: string; viceCaptain?: string; availabilityNote?: string };
 type SeriesInfo = {
   id: string;
   title: string;
@@ -51,8 +51,8 @@ const SERIES: SeriesInfo[] = [
     sourceLabel: 'ICC squad update',
     squads: {
       Test: [
-        { team: 'Australia', captain: 'Pat Cummins', players: ['Pat Cummins', 'Scott Boland', 'Alex Carey', 'Jack Clayton', 'Cameron Green', 'Josh Hazlewood', 'Travis Head', 'Josh Inglis', 'Matthew Kuhnemann', 'Michael Neser', 'Matthew Renshaw', 'Steve Smith', 'Mitchell Starc', 'Mitchell Swepson', 'Jake Weatherald'] },
-        { team: 'New Zealand', captain: 'Tom Latham', players: ['Tom Latham', 'Tom Blundell', 'Devon Conway', 'Jacob Duffy', 'Matt Fisher', 'Dean Foxcroft', 'Matt Henry', 'Kyle Jamieson', 'Daryl Mitchell', 'Henry Nicholls', 'Will O’Rourke', 'Ajaz Patel', 'Glenn Phillips', 'Michael Rae', 'Rachin Ravindra', 'Nathan Smith', 'Will Young'] },
+        { team: 'Australia', captain: 'Pat Cummins', availabilityNote: 'Adelaide Test update: Steve Smith is stand-in captain. Pat Cummins (shoulder) and Josh Hazlewood (back) are unavailable; Corey Rocchiccioli is out for the series. Brendan Doggett has been added as cover. Check the confirmed match XI for final selection.', players: ['Pat Cummins', 'Scott Boland', 'Alex Carey', 'Jack Clayton', 'Cameron Green', 'Josh Hazlewood', 'Travis Head', 'Josh Inglis', 'Matthew Kuhnemann', 'Michael Neser', 'Matthew Renshaw', 'Steve Smith', 'Mitchell Starc', 'Mitchell Swepson', 'Jake Weatherald', 'Brendan Doggett'] },
+        { team: 'New Zealand', captain: 'Tom Latham', availabilityNote: 'Adelaide Test update: Will O’Rourke is ruled out for the series; Matt Henry and Kyle Jamieson are unavailable for this Test. Ajaz Patel has joined the squad. Check the confirmed match XI for final selection.', players: ['Tom Latham', 'Tom Blundell', 'Devon Conway', 'Jacob Duffy', 'Matt Fisher', 'Dean Foxcroft', 'Matt Henry', 'Kyle Jamieson', 'Daryl Mitchell', 'Henry Nicholls', 'Will O’Rourke', 'Ajaz Patel', 'Glenn Phillips', 'Michael Rae', 'Rachin Ravindra', 'Nathan Smith', 'Will Young'] },
       ],
     },
   },
@@ -145,7 +145,7 @@ export function OngoingSeriesView({ players, onInspectPlayer, onAnalyzeSquad }: 
             </div>
 
             <div className="p-4 sm:p-5">
-              <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              {activeSquad?.availabilityNote && <p className="mb-4 rounded-xl border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-relaxed text-amber-200">{activeSquad.availabilityNote}</p>}\n              <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div><h3 className="font-bold text-white">{activeSquad?.team} · {format === 'T20' ? 'T20I' : format} squad</h3><p className="mt-1 text-xs text-slate-400">{matchedCount} of {activeSquad?.players.length || 0} players have an existing PitchIQ profile.</p></div>
                 <div className="relative w-full sm:max-w-xs"><Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search selected squad" className="w-full rounded-lg border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-sm text-white outline-none focus:border-emerald-400" /></div>
               </div>
