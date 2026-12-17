@@ -199,9 +199,9 @@ export function PlayerDetailModal({
                     </div>
                     <div className="absolute bottom-1 left-0 right-0 text-center text-[8px] text-white/75">BATTER END</div>
                     <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-end justify-center gap-[3px] [transform-style:preserve-3d] [transform:perspective(180px)_rotateX(-8deg)]" aria-label="Animated three-dimensional cricket stumps">
-                      <span className="h-9 w-[5px] rounded-t-sm bg-gradient-to-r from-amber-100 via-white to-slate-300 shadow-[2px_2px_5px_rgba(0,0,0,.55)] animate-[stumpSway_2.8s_ease-in-out_infinite]" />
-                      <span className="h-10 w-[5px] rounded-t-sm bg-gradient-to-r from-amber-100 via-white to-slate-300 shadow-[2px_2px_5px_rgba(0,0,0,.55)] animate-[stumpSway_2.8s_ease-in-out_.12s_infinite]" />
-                      <span className="h-9 w-[5px] rounded-t-sm bg-gradient-to-r from-amber-100 via-white to-slate-300 shadow-[2px_2px_5px_rgba(0,0,0,.55)] animate-[stumpSway_2.8s_ease-in-out_.24s_infinite]" />
+                      <span className="h-9 w-[5px] rounded-t-sm bg-gradient-to-r from-amber-100 via-white to-slate-300 shadow-[2px_2px_5px_rgba(0,0,0,.55)] animate-pulse" />
+                      <span className="h-10 w-[5px] rounded-t-sm bg-gradient-to-r from-amber-100 via-white to-slate-300 shadow-[2px_2px_5px_rgba(0,0,0,.55)] animate-pulse" />
+                      <span className="h-9 w-[5px] rounded-t-sm bg-gradient-to-r from-amber-100 via-white to-slate-300 shadow-[2px_2px_5px_rgba(0,0,0,.55)] animate-pulse" />
                       <span className="absolute -top-1 left-[-2px] h-[3px] w-[22px] rounded-full bg-gradient-to-r from-amber-200 via-white to-amber-200 shadow-[0_0_7px_rgba(255,255,255,.7)]" />
                     </div>
                   </div>
