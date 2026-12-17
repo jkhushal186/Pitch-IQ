@@ -3,7 +3,7 @@ export default async function handler(req: any, res: any) {
   const wiki = String(req.query?.wiki || '').trim();
   if (!name) return res.status(400).json({ error: 'Player name is required' });
   const headers = { 'User-Agent': 'PitchIQ/1.0 (cricket player portrait lookup)', Accept: 'application/json' };
-  const slugs = [...new Set([wiki, name.replace(/\\s+/g, '_')].filter(Boolean))];
+  const slugs = [...new Set([wiki, name.replace(/\s+/g, '_')].filter(Boolean))];
   try {
     for (const slug of slugs) {
       const response = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(slug), { headers });
@@ -13,7 +13,7 @@ export default async function handler(req: any, res: any) {
       const wanted = name.toLowerCase();
       if (page?.type === 'disambiguation' || (!pageTitle.includes(wanted) && !wanted.includes(pageTitle))) continue;
       const image = page?.originalimage?.source || page?.thumbnail?.source;
-      if (image && /^https:\\/\\//i.test(image)) {
+      if (image && /^https:\/\//i.test(image)) {
         res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
         return res.redirect(302, image);
       }
@@ -26,11 +26,11 @@ export default async function handler(req: any, res: any) {
         return title.includes(name.toLowerCase()) || name.toLowerCase().includes(title);
       });
       if (match?.title) {
-        const summary = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(match.title.replace(/\\s+/g, '_')), { headers });
+        const summary = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(match.title.replace(/\s+/g, '_')), { headers });
         if (summary.ok) {
           const page: any = await summary.json();
           const image = page?.originalimage?.source || page?.thumbnail?.source;
-          if (image && /^https:\\/\\//i.test(image)) {
+          if (image && /^https:\/\//i.test(image)) {
             res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
             return res.redirect(302, image);
           }
