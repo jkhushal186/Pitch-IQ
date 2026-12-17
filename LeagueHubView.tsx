@@ -158,8 +158,8 @@ export function LeagueHubView({
     league === 'IPL' ? 'IPL 2027 · Auction & Trade Hub' : 'SA20 Season 5 · Franchise Hub';
   const leagueSubtitle =
     league === 'IPL'
-      ? 'Post–Dec 16 auction squads · Strict 4-overseas Playing XI cap · Role-separated matchups'
-      : 'All 6 South African franchises · Highveld & coastal soil intelligence · Instant Best XI';
+      ? 'IPL 2027 player profiles · official roster reconciliation pending · 4-overseas Playing XI cap'
+      : 'SA20 Season 5 player profiles · official 19-player roster reconciliation pending · Highveld & coastal pitch model';
 
   return (
     <div className="space-y-6">
@@ -184,6 +184,9 @@ export function LeagueHubView({
           </h1>
           <p className="text-xs text-slate-300 mt-1 max-w-2xl">
             {leagueSubtitle}
+          </p>
+          <p className="mt-3 max-w-2xl rounded-lg border border-amber-400/20 bg-amber-400/5 px-3 py-2 text-[10px] leading-relaxed text-amber-100">
+            Data status: stored profiles are not yet a complete, independently reconciled official squad list. Do not treat the displayed player pool as the full registered roster.
           </p>
         </div>
 
@@ -256,7 +259,7 @@ export function LeagueHubView({
               <div className="min-w-0">
                 <div className="text-xs text-slate-300 truncate">
                   {activeFranchise.shortCode} · Captain {activeFranchise.captain} ·{' '}
-                  <span className="font-mono tabular-nums">{franchiseSquad.length} Players</span>
+                  <span className="font-mono tabular-nums">{franchiseSquad.length} Profiles loaded</span>
                 </div>
                 <h2 className="font-display text-3xl font-bold text-white truncate mt-0.5">
                   {activeFranchise.name}
