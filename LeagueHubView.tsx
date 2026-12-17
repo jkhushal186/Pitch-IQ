@@ -158,7 +158,7 @@ export function LeagueHubView({
     league === 'IPL' ? 'IPL 2027 · Auction & Trade Hub' : 'SA20 Season 5 · Franchise Hub';
   const leagueSubtitle =
     league === 'IPL'
-      ? 'Post–Dec 16 auction squads · Strict 3-overseas Playing XI cap · Role-separated matchups'
+      ? 'Post–Dec 16 auction squads · Strict 4-overseas Playing XI cap · Role-separated matchups'
       : 'All 6 South African franchises · Highveld & coastal soil intelligence · Instant Best XI';
 
   return (
@@ -175,7 +175,7 @@ export function LeagueHubView({
             {league === 'IPL' && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono text-emerald-400">Max 3 Overseas Rule</span>
+                <span className="font-mono text-emerald-400">Max 4 Overseas Rule</span>
               </>
             )}
           </div>
