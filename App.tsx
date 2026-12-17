@@ -23,8 +23,9 @@ import { TacticalGroundView } from './TacticalGroundView';
 import { BroadcastExportStudio } from './BroadcastExportStudio';
 import { PlayerDetailModal } from './PlayerDetailModal';
 import { LeagueHubView } from './LeagueHubView';
+import { OngoingSeriesView } from './OngoingSeriesView';
 
-type AppTab = 'pitch' | 'ipl' | 'sa20' | 'squad' | 'ground' | 'export';
+type AppTab = 'pitch' | 'ipl' | 'sa20' | 'series' | 'squad' | 'ground' | 'export';
 
 const ALL_INITIAL_TEAMS: Team[] = [...GLOBAL_TEAMS, ...IPL_TEAMS, ...SA20_TEAMS];
 const ALL_INITIAL_PLAYERS: Player[] = [...INITIAL_PLAYERS, ...IPL_PLAYERS, ...SA20_PLAYERS];
@@ -366,6 +367,7 @@ export default function App() {
                 { id: 'pitch', label: 'Pitch Intel' },
                 { id: 'ipl', label: 'IPL 2027' },
                 { id: 'sa20', label: 'SA20' },
+                { id: 'series', label: 'Ongoing Series' },
                 { id: 'squad', label: 'Squads' },
                 { id: 'ground', label: 'Ground XI' },
                 { id: 'export', label: 'Export Studio' },
@@ -468,6 +470,10 @@ export default function App() {
               setActiveTab('export');
             }}
           />
+        )}
+
+        {activeTab === 'series' && (
+          <OngoingSeriesView players={players} onInspectPlayer={setInspectedPlayer} />
         )}
 
         {activeTab === 'squad' && (
