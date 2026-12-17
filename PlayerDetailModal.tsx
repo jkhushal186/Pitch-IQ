@@ -68,6 +68,7 @@ export function PlayerDetailModal({
   const hasVerifiedSituational = Boolean(player.situational?.[format]);
   const [scoutBowlingType, setScoutBowlingType] = useState<'Pace' | 'Spin'>('Pace');
   const [scoutTime, setScoutTime] = useState<'Day' | 'Night'>(matchTime);
+  const [selectedLength, setSelectedLength] = useState<'Yorker' | 'Full' | 'Good length' | 'Short' | 'Bouncer'>('Good length');
 
   return (
     <div
@@ -169,6 +170,44 @@ export function PlayerDetailModal({
                 <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-cyan-300"/> Scoring direction</span>
                 <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-amber-300"/> Scoring direction</span>
                 <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-rose-400"/> Dismissal direction</span>
+              </div>
+            </div>
+            <div className="rounded-xl border border-sky-300/20 bg-[#07131c]/80 p-3 sm:p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 className="text-sm font-bold text-white">Player-wise bowling length map</h4>
+                  <p className="text-[10px] text-slate-400 mt-0.5">{player.name} · {scoutBowlingType} · {scoutTime} matches</p>
+                </div>
+                <span className="text-[10px] text-sky-200 border border-sky-300/20 rounded-full px-2 py-1">Select a length</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_180px] gap-3 items-center">
+                <div className="rounded-lg bg-[#102b23] border border-white/10 p-3">
+                  <div className="text-[9px] text-slate-300 text-center mb-2 tracking-widest">BOWLER END</div>
+                  <div className="mx-auto w-full max-w-[270px] h-[210px] relative rounded-[28px] border border-emerald-200/30 bg-gradient-to-b from-[#2e754c] to-[#17442f] p-3 shadow-[inset_0_0_30px_rgba(0,0,0,.35)]" style={{ perspective: '650px' }}>
+                    <div className="absolute inset-x-[19%] inset-y-2 flex flex-col overflow-hidden rounded border-2 border-amber-100/70" style={{ transform: 'rotateX(8deg)' }}>
+                      {([
+                        {id:'Yorker',label:'YORKER',color:'bg-rose-500/65'},
+                        {id:'Full',label:'FULL',color:'bg-amber-400/60'},
+                        {id:'Good length',label:'GOOD LENGTH',color:'bg-emerald-300/60'},
+                        {id:'Short',label:'SHORT',color:'bg-sky-400/60'},
+                        {id:'Bouncer',label:'BOUNCER',color:'bg-violet-400/60'},
+                      ] as const).map(zone => (
+                        <button key={zone.id} type="button" onClick={() => setSelectedLength(zone.id)} className={`relative flex-1 border-b border-white/35 text-[10px] font-black tracking-wider text-white transition-all ${zone.color} ${selectedLength === zone.id ? 'ring-2 ring-inset ring-white brightness-125' : 'opacity-75 hover:opacity-100'}`}>
+                          {zone.label}{selectedLength === zone.id ? '  •' : ''}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="absolute bottom-1 left-0 right-0 text-center text-[8px] text-white/75">BATTER END</div>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <div className="text-[10px] uppercase tracking-widest text-slate-400">Selected length</div>
+                  <div className="text-xl font-bold text-white">{selectedLength}</div>
+                  <div className="text-[10px] text-slate-300">{scoutBowlingType} bowling · {scoutTime} performance filter</div>
+                  <div className="rounded-lg bg-amber-300/5 border border-amber-300/15 p-2.5 text-[10px] leading-relaxed text-amber-100/90">
+                    {player.name}'s verified runs, dots, boundaries and dismissals for this length are not available in the current dataset. This selector is ready for ball-by-ball analysis; no made-up outcomes are displayed.
+                  </div>
+                </div>
               </div>
             </div>
             <div className="rounded-lg border border-amber-300/20 bg-amber-300/5 px-3 py-2.5 text-[11px] text-amber-100/90 leading-relaxed">
