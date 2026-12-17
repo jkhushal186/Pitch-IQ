@@ -94,6 +94,8 @@ export interface Player {
   soilAffinity: SoilAffinity;
   weatherAffinity: WeatherAffinity;
   stats: Record<CricketFormat, FormatStats>;
+  /** Formats the player has officially retired from at international level. */
+  retiredFormats?: CricketFormat[];
   situational?: Partial<Record<CricketFormat, PlayerSituationalStats>>;
   lastSyncedAt?: string;
 }
