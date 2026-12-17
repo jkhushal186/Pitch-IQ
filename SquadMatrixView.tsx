@@ -56,7 +56,11 @@ export function SquadMatrixView({
 
   const intlTeams = teams.filter((t) => t.league === 'International');
   const activeDisplayTeam = selectedTeam.league === 'International' ? selectedTeam : intlTeams[0] || selectedTeam;
-  const teamPlayers = players.filter((p) => p.teamId === activeDisplayTeam.id);
+  // Apply format eligibility before the squad reaches any role grouping or player card.
+  const teamPlayers = players.filter(
+    (p) => p.teamId === activeDisplayTeam.id &&
+      (activeDisplayTeam.league !== 'International' || !p.retiredFormats?.includes(format))
+  );
 
   const handleSyncSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
