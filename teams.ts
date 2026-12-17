@@ -1,4 +1,4 @@
-import { Player, Team } from '../types/cricket';
+import { Player, Team } from './cricket';
 
 export const GLOBAL_TEAMS: Team[] = [
   {
