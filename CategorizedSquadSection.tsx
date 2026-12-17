@@ -34,12 +34,19 @@ export function CategorizedSquadSection({
   const [arFilter, setArFilter] = useState<AllRounderFilter>('All');
   const [bowlerFilter, setBowlerFilter] = useState<BowlerFilter>('All');
 
+  const formatEligiblePlayers = useMemo(
+    () => team.league === 'International'
+      ? players.filter((p) => !p.retiredFormats?.includes(format))
+      : players,
+    [players, team.league, format]
+  );
+
   const grouped = useMemo(() => {
     const batsmen: Player[] = [];
     const allRounders: Player[] = [];
     const bowlers: Player[] = [];
 
-    players.forEach((p) => {
+    formatEligiblePlayers.forEach((p) => {
       const cls = classifyPlayer(p);
       if (cls.category === 'Batsman') batsmen.push(p);
       else if (cls.category === 'All-Rounder') allRounders.push(p);
@@ -58,7 +65,7 @@ export function CategorizedSquadSection({
       allRounders: sortByFit(allRounders),
       bowlers: sortByFit(bowlers),
     };
-  }, [players, stadium, weather, format, matchTime, inningsOrder]);
+  }, [formatEligiblePlayers, stadium, weather, format, matchTime, inningsOrder]);
 
   const lhbCount = grouped.batsmen.filter((p) => classifyPlayer(p).batHand === 'LHB').length;
   const rhbCount = grouped.batsmen.filter((p) => classifyPlayer(p).batHand === 'RHB').length;
