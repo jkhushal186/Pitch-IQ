@@ -1672,6 +1672,8 @@ const INTERNATIONAL_FORMAT_RETIREMENTS: Record<string, CricketFormat[]> = {
   'Virat Kohli': ['T20', 'Test'],
   'Ravindra Jadeja': ['T20', 'Test'],
   'Kane Williamson': ['T20'],
+  'Steve Smith': ['T20'],
+  'Mitchell Starc': ['T20'],
   'Quinton de Kock': ['ODI', 'Test'],
 };
 INITIAL_PLAYERS.forEach((player) => {
