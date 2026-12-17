@@ -65,6 +65,7 @@ export function PlayerDetailModal({
   const cls = classifyPlayer(player);
   const isBowlerFocus = cls.category === 'Bowler';
   const sit = fit.situational;
+  const hasVerifiedSituational = Boolean(player.situational?.[format]);
   const [scoutBowlingType, setScoutBowlingType] = useState<'Pace' | 'Spin'>('Pace');
   const [scoutTime, setScoutTime] = useState<'Day' | 'Night'>(matchTime);
 
@@ -137,13 +138,13 @@ export function PlayerDetailModal({
                 </div>
               </div>
             </div>
-            <div className={`relative overflow-hidden rounded-xl border border-white/10 p-2 sm:p-4 ${scoutTime === 'Night' ? 'bg-[#071326]' : 'bg-[#172b25]'}`}>
-              <div className="absolute inset-0 opacity-30" style={{background: scoutTime === 'Night' ? 'radial-gradient(circle at 50% 5%, #315c91, transparent 55%)' : 'radial-gradient(circle at 50% 5%, #c59a4c, transparent 60%)'}} />
+            <div className="relative overflow-hidden rounded-xl border border-white/10 p-2 sm:p-4 bg-[#10251f]">
+              <div className="absolute inset-0 opacity-30" style={{background: 'radial-gradient(circle at 50% 5%, #39785e, transparent 60%)'}} />
               <div className="relative mx-auto max-w-[620px] aspect-[1.35/1] flex items-center justify-center">
                 <div className="w-[88%] h-[72%] relative" style={{transform:'perspective(700px) rotateX(48deg) rotateZ(0deg)', transformStyle:'preserve-3d'}}>
                   <svg viewBox="0 0 600 430" className="w-full h-full overflow-visible" role="img" aria-label="Illustrative 3D cricket ground showing batting directions">
                     <defs>
-                      <radialGradient id="fieldGrass"><stop offset="0%" stopColor={scoutTime === 'Night' ? '#39785e' : '#78a96b'}/><stop offset="100%" stopColor={scoutTime === 'Night' ? '#123d32' : '#285b3d'}/></radialGradient>
+                      <radialGradient id="fieldGrass"><stop offset="0%" stopColor="#78a96b"/><stop offset="100%" stopColor="#285b3d"/></radialGradient>
                       <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
                     </defs>
                     <ellipse cx="300" cy="215" rx="278" ry="195" fill="url(#fieldGrass)" stroke="#b7d6a0" strokeOpacity=".75" strokeWidth="3"/>
@@ -171,7 +172,7 @@ export function PlayerDetailModal({
               </div>
             </div>
             <div className="rounded-lg border border-amber-300/20 bg-amber-300/5 px-3 py-2.5 text-[11px] text-amber-100/90 leading-relaxed">
-              Preview visualization only. {scoutBowlingType} / {scoutTime} filters are ready; player-specific shot, miss and dismissal locations will populate after verified ball-by-ball commentary is connected. These sample paths are not this batter's recorded data.
+              Preview visualization only. Day / Night refers to match-performance splits, not ground lighting. {scoutBowlingType} / {scoutTime} filters are selected, but player-specific shot, miss and dismissal locations require verified ball-by-ball data. These sample paths are not this batter's recorded data.
             </div>
           </section>
 
@@ -316,33 +317,22 @@ export function PlayerDetailModal({
                       {card.icon}
                       <span>{card.title}</span>
                     </div>
-                    <span className="font-mono text-xs font-bold text-emerald-400 tabular-nums">
-                      {card.split.impactScore}/100
-                    </span>
+                    {hasVerifiedSituational && (
+                      <span className="text-[9px] uppercase tracking-wider text-emerald-300">Verified split</span>
+                    )}
                   </div>
                   <div className="text-[10px] text-slate-400 mt-0.5">{card.subtitle}</div>
-                  <div className="grid grid-cols-3 gap-1.5 pt-2.5 mt-2.5 border-t border-white/10 font-mono text-[11px] tabular-nums">
-                    <div>
-                      <div className="text-[9px] text-slate-400 font-sans">Mat</div>
-                      <div className="text-white font-semibold">{card.split.matches}</div>
+                  {hasVerifiedSituational ? (
+                    <div className="grid grid-cols-3 gap-1.5 pt-2.5 mt-2.5 border-t border-white/10 font-mono text-[11px] tabular-nums">
+                      <div><div className="text-[9px] text-slate-400 font-sans">Mat</div><div className="text-white font-semibold">{card.split.matches}</div></div>
+                      <div><div className="text-[9px] text-slate-400 font-sans">{isBowlerFocus ? 'Bowl Avg' : 'Bat Avg'}</div><div className="text-white font-semibold">{card.split.average.toFixed(1)}</div></div>
+                      <div className="text-right"><div className="text-[9px] text-slate-400 font-sans">{isBowlerFocus ? 'Econ' : 'SR'}</div><div className="text-white font-semibold">{isBowlerFocus ? card.split.economy.toFixed(2) : card.split.strikeRate.toFixed(1)}</div></div>
                     </div>
-                    <div>
-                      <div className="text-[9px] text-slate-400 font-sans">
-                        {isBowlerFocus ? 'Bowl Avg' : 'Bat Avg'}
-                      </div>
-                      <div className="text-white font-semibold">{card.split.average.toFixed(1)}</div>
+                  ) : (
+                    <div className="pt-2.5 mt-2.5 border-t border-white/10 text-[10px] leading-relaxed text-amber-200/90">
+                      Verified {card.title.toLowerCase()} split unavailable. No estimated figures shown as actual stats.
                     </div>
-                    <div className="text-right">
-                      <div className="text-[9px] text-slate-400 font-sans">
-                        {isBowlerFocus ? 'Econ' : 'SR'}
-                      </div>
-                      <div className="text-white font-semibold">
-                        {isBowlerFocus
-                          ? card.split.economy.toFixed(2)
-                          : card.split.strikeRate.toFixed(1)}
-                      </div>
-                    </div>
-                  </div>
+                  )}
                 </div>
               ))}
             </div>
