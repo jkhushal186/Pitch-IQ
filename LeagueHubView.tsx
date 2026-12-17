@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowUpRight, Compass, Droplets, Moon, RefreshCw, Sun, Trophy, Video } from 'lucide-react';
 import {
   CricketFormat,
@@ -78,6 +78,7 @@ export function LeagueHubView({
   onOpenExportStudio,
 }: LeagueHubViewProps) {
   const leagueTeams = useMemo(() => teams.filter((t) => t.league === league), [teams, league]);
+  const [opponentTeamId, setOpponentTeamId] = useState('');
 
   const activeFranchise = useMemo(
     () => (selectedTeam.league === league ? selectedTeam : leagueTeams[0] || selectedTeam),
@@ -111,6 +112,9 @@ export function LeagueHubView({
     [players, activeFranchise.id]
   );
 
+  const opponentTeam = leagueTeams.find((team) => team.id === opponentTeamId && team.id !== activeFranchise.id) || leagueTeams.find((team) => team.id !== activeFranchise.id);
+  const opponentSquad = useMemo(() => players.filter((p) => p.teamId === opponentTeam?.id), [players, opponentTeam?.id]);
+
   const bestXIPreview = useMemo(
     () =>
       buildInstantPlayingXI(
@@ -127,6 +131,21 @@ export function LeagueHubView({
       ),
     [activeFranchise, franchiseSquad, activeVenue, weather, league, matchTime, inningsOrder]
   );
+
+  const opponentXIPreview = useMemo(() => opponentTeam ? buildInstantPlayingXI(
+    opponentTeam.name, opponentTeam.captain, opponentSquad, activeVenue, weather, 'T20',
+    inningsOrder === 'Batting 1st' ? 'Bat First' : 'Bowl First', league, matchTime, inningsOrder
+  ) : null, [opponentTeam, opponentSquad, activeVenue, weather, league, matchTime, inningsOrder]);
+
+  const squadMetrics = (squad: Player[]) => ({
+    runs: squad.reduce((sum, p) => sum + (p.stats.T20?.runs || 0), 0),
+    wickets: squad.reduce((sum, p) => sum + (p.stats.T20?.wickets || 0), 0),
+    avg: squad.length ? squad.reduce((sum, p) => sum + (p.stats.T20?.average || 0), 0) / squad.length : 0,
+    strikeRate: squad.length ? squad.reduce((sum, p) => sum + (p.stats.T20?.strikeRate || 0), 0) / squad.length : 0,
+    economy: squad.filter(p => p.stats.T20?.economy > 0).length ? squad.filter(p => p.stats.T20?.economy > 0).reduce((sum,p) => sum + p.stats.T20.economy,0) / squad.filter(p => p.stats.T20?.economy > 0).length : 0,
+  });
+  const activeMetrics = squadMetrics(franchiseSquad);
+  const opponentMetrics = squadMetrics(opponentSquad);
 
   const handleFranchiseClick = (team: Team) => {
     onSelectTeam(team);
@@ -504,6 +523,23 @@ export function LeagueHubView({
             </a>
           ))}
         </div>
+      )}
+
+      {opponentTeam && opponentXIPreview && (
+        <section className="p-5 sm:p-6 rounded-2xl bg-[#090F1A]/55 backdrop-blur-xl border border-emerald-400/25 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div><div className="text-[11px] uppercase tracking-widest text-emerald-300 font-semibold">Head-to-head · Same ground conditions</div><h2 className="font-display text-2xl font-bold text-white mt-1">Team Comparison</h2><p className="text-xs text-slate-400 mt-1">Squad T20 records + pitch-fit projections. Select the opponent to compare.</p></div>
+            <select value={opponentTeam.id} onChange={e => setOpponentTeamId(e.target.value)} className="w-full sm:w-64 bg-black/40 border border-white/15 rounded-lg px-3 py-2.5 text-sm text-white"><option value="" className="bg-[#090F1A]">Select opponent</option>{leagueTeams.filter(t => t.id !== activeFranchise.id).map(t => <option key={t.id} value={t.id} className="bg-[#090F1A]">{t.name}</option>)}</select>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {[{team:activeFranchise,metrics:activeMetrics,xi:bestXIPreview},{team:opponentTeam,metrics:opponentMetrics,xi:opponentXIPreview}].map(({team,metrics,xi}) => <div key={team.id} className="rounded-xl bg-black/25 border border-white/10 p-4 space-y-3">
+              <div className="flex items-center justify-between"><div className="font-semibold text-white">{team.name}</div><span className="text-xs text-emerald-300 font-mono">XI fit {Math.round(xi.playingXI.reduce((s,p)=>s+p.pitchFitScore,0)/Math.max(1,xi.playingXI.length))}/100</span></div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">{[{label:'Squad runs',value:metrics.runs.toLocaleString()},{label:'Squad wickets',value:metrics.wickets.toLocaleString()},{label:'Avg / player',value:metrics.avg.toFixed(1)},{label:'SR / player',value:metrics.strikeRate.toFixed(1)},{label:'Bowling econ',value:metrics.economy.toFixed(2)},{label:'XI par score',value:xi.expectedParScore}].map(m=><div key={m.label} className="rounded-lg bg-white/5 p-2"><div className="text-[10px] text-slate-400">{m.label}</div><div className="text-sm font-bold text-white tabular-nums">{m.value}</div></div>)}</div>
+              <div className="space-y-1"><div className="text-[10px] uppercase tracking-wider text-slate-400">Projected XI · pitch fit</div>{xi.playingXI.map(p=><div key={p.playerId} className="flex justify-between gap-2 text-xs py-1 border-b border-white/5"><span className="text-slate-200 truncate">{p.order}. {p.name} · {p.role}</span><span className="font-mono text-emerald-300">{p.pitchFitScore}</span></div>)}</div>
+            </div>)}
+          </div>
+          <p className="text-[10px] text-slate-500">Comparison uses the squad T20 figures currently stored in PitchIQ and each player's modelled fit for the selected venue, strip, weather and innings scenario. It is not verified batter-vs-bowler head-to-head data.</p>
+        </section>
       )}
 
       {/* Full Separated Roster: Batsmen (Left/Right) + All-Rounders + Bowlers (Pace/Spin) */}
