@@ -108,7 +108,7 @@ export function PlayerDetailModal({
               <p className="text-xs text-slate-300 mt-1">
                 {player.battingStyle} · {player.bowlingStyle}
               </p>
-              <p className="text-sm text-emerald-400 mt-2">{player.recentForm}</p>
+              <p className="mt-2 text-[9px] uppercase tracking-wider text-slate-500">PitchIQ scouting note · model-generated</p><p className="text-sm text-emerald-400 mt-1">{player.recentForm}</p>
             </div>
           </div>
 
@@ -452,14 +452,14 @@ export function PlayerDetailModal({
                 <div className="flex items-start gap-2 text-xs text-slate-200">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-slate-400">Strengths: </span>
+                    <span className="text-slate-400">Role-based strengths · model-generated: </span>
                     {player.strengths.join(' · ')}
                   </div>
                 </div>
                 <div className="flex items-start gap-2 text-xs text-slate-200">
                   <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-slate-400">Vulnerabilities: </span>
+                    <span className="text-slate-400">Potential limitations · model-generated: </span>
                     {player.weaknesses.join(' · ')}
                   </div>
                 </div>
