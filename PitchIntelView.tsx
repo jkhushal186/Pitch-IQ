@@ -306,21 +306,22 @@ export function PitchIntelView({
               </p>
             </div>
 
+            <p className="text-[10px] text-amber-200/80">PitchIQ surface model · soil, bounce, turn, swing, par-score and weather values are estimates, not an official curator report or live measurement.</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/12">
               <div>
-                <div className="text-[11px] text-slate-300">Primary Soil</div>
+                <div className="text-[11px] text-slate-300">Primary Soil · modelled</div>
                 <div className="font-display text-xl font-bold text-amber-400 mt-0.5">
                   {selectedStadium.soilType}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-slate-300">Avg 1st Innings ({format})</div>
+                <div className="text-[11px] text-slate-300">Modelled 1st Innings ({format})</div>
                 <div className="font-mono text-xl font-semibold text-white tabular-nums mt-0.5">
                   {selectedStadium.avgFirstInnings[format]}
                 </div>
               </div>
               <div>
-                <div className="text-[11px] text-slate-300">Pace vs Spin Wickets</div>
+                <div className="text-[11px] text-slate-300">Modelled Pace vs Spin</div>
                 <div className="font-mono text-xl font-semibold text-white tabular-nums mt-0.5">
                   {selectedStadium.paceVsSpinWicketPct.pace}% / {selectedStadium.paceVsSpinWicketPct.spin}%
                 </div>
