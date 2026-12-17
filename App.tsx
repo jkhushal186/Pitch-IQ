@@ -85,8 +85,9 @@ export default function App() {
   );
 
   const activeTeamSquad = useMemo(
-    () => players.filter((p) => p.teamId === selectedTeam.id),
-    [players, selectedTeam.id]
+    () => players.filter((p) => p.teamId === selectedTeam.id &&
+      (selectedTeam.league !== 'International' || !p.retiredFormats?.includes(format))),
+    [players, selectedTeam.id, selectedTeam.league, format]
   );
 
   const analysisKey = `${selectedTeam.id}::${selectedStadium.id}::${activeStrip.id}::${format}::${weather}::${matchTime}::${tossDecision}::${opponentName}`;
