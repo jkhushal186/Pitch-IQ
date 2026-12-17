@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { Activity, RefreshCw, Trophy } from 'lucide-react';
 import { GLOBAL_STADIUMS } from './stadiums';
 import { GLOBAL_TEAMS, INITIAL_PLAYERS } from './teams';
 import { IPL_PLAYERS, IPL_TEAMS } from './iplTeams';
@@ -363,41 +363,33 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-transparent text-slate-100 flex flex-col selection:bg-emerald-500/30">
-      <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-        <img
-          key={selectedStadium.id}
-          src={`/api/cricket/stadium-photo?name=${encodeURIComponent(selectedStadium.name)}&city=${encodeURIComponent(selectedStadium.city)}&country=${encodeURIComponent(selectedStadium.country)}`}
-          alt={`${selectedStadium.name}, ${selectedStadium.city}`}
-          className="w-full h-full object-cover object-center scale-[1.02]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#05080F]/58 via-[#05080F]/45 to-[#05080F]/76" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(4,7,13,0.55)_100%)]" />
+    <div className="app-shell relative min-h-screen flex flex-col text-slate-100 selection:bg-emerald-400/30">
+      <div className="app-atmosphere" aria-hidden="true">
+        <div className="app-orbit app-orbit-one" />
+        <div className="app-orbit app-orbit-two" />
       </div>
 
-      {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 bg-[#060A12]/52 backdrop-blur-xl border-b border-white/10">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
-          {/* Zone 1: Single text element wordmark */}
-          <button
-            type="button"
-            onClick={() => handleTabChange('pitch')}
-            className="font-display text-2xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0"
-          >
-            PitchIQ
+      <header className="app-topbar sticky top-0 z-40">
+        <div className="app-topbar-inner">
+          <button type="button" onClick={() => handleTabChange('pitch')} className="app-brand" aria-label="PitchIQ home">
+            <span className="app-brand-mark"><Activity size={19} strokeWidth={2.5} /></span>
+            <span className="min-w-0 text-left">
+              <span className="block text-[19px] font-black tracking-tight leading-none">PITCH<span className="text-emerald-400">IQ</span></span>
+              <span className="mt-1 block text-[9px] font-bold uppercase tracking-[0.2em] text-slate-500">Cricket intelligence</span>
+            </span>
           </button>
 
-          {/* Zone 2: Clean single-line text nav links */}
-          <nav className="flex items-center gap-5 lg:gap-7 overflow-x-auto">
+          <nav className="app-navigation" aria-label="Main navigation">
+            <span className="app-nav-caption">Workspace</span>
             {(
               [
                 { id: 'pitch', label: 'Pitch Intel' },
                 { id: 'ipl', label: 'IPL 2027' },
                 { id: 'sa20', label: 'SA20' },
-                { id: 'series', label: 'Ongoing Series' },
+                { id: 'series', label: 'Series' },
                 { id: 'squad', label: 'Squads' },
-                { id: 'ground', label: 'Ground XI' },
-                { id: 'export', label: 'Export Studio' },
+                { id: 'ground', label: 'Match Lab' },
+                { id: 'export', label: 'Export' },
               ] as const
             ).map((tab) => {
               const active = activeTab === tab.id;
@@ -406,11 +398,8 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => handleTabChange(tab.id)}
-                  className={`py-5 text-sm font-medium transition-colors border-b-2 whitespace-nowrap shrink-0 ${
-                    active
-                      ? 'text-emerald-400 border-emerald-400'
-                      : 'text-slate-300 border-transparent hover:text-white'
-                  }`}
+                  aria-current={active ? 'page' : undefined}
+                  className={`app-nav-link ${active ? 'is-active' : ''}`}
                 >
                   {tab.label}
                 </button>
@@ -418,23 +407,23 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: 1 primary action */}
-          <div className="shrink-0 hidden sm:flex items-center">
+          <div className="app-topbar-action">
+            <span className="app-live-indicator"><span /> Live workspace</span>
             <button
               type="button"
               disabled={isSyncingTeam}
               onClick={() => handleSyncTeam(selectedTeam.name)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 text-xs font-bold hover:bg-emerald-400 transition-colors whitespace-nowrap shrink-0 disabled:opacity-60 shadow-lg shadow-emerald-950/30"
+              className="app-sync-button"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isSyncingTeam ? 'animate-spin' : ''}`} />
-              <span>{isSyncingTeam ? 'Syncing...' : 'Sync Live Stats'}</span>
+              <RefreshCw className={isSyncingTeam ? 'animate-spin' : ''} size={14} />
+              <span>{isSyncingTeam ? 'Syncing' : 'Sync data'}</span>
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Content Container */}
-      <main className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-7">
+      <main className="app-content relative z-10 flex-1 w-full mx-auto px-4 sm:px-6 py-7 lg:py-9">
         {activeTab === 'pitch' && (
           <PitchIntelView
             stadiums={stadiums}
