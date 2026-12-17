@@ -1671,6 +1671,7 @@ export const INITIAL_PLAYERS: Player[] = [
 // franchise T20 competitions remain unaffected.
 const INTERNATIONAL_FORMAT_RETIREMENTS: Record<string, CricketFormat[]> = {
   'Virat Kohli': ['T20', 'Test'],
+  'Rohit Sharma': ['T20', 'Test'],
   'Ravindra Jadeja': ['T20'],
   'Kane Williamson': ['T20', 'ODI', 'Test'],
   'Steve Smith': ['ODI'],
