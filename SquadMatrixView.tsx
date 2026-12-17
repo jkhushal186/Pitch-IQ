@@ -9,7 +9,7 @@ import {
   Stadium,
   Team,
   WeatherCondition,
-} from '../types/cricket';
+} from '../cricket';
 import { CategorizedSquadSection } from './CategorizedSquadSection';
 import { TeamLogo } from './TeamLogo';
 
