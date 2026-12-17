@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Activity, RefreshCw, Trophy } from 'lucide-react';
+import { Activity, RefreshCw } from 'lucide-react';
 import { GLOBAL_STADIUMS } from './stadiums';
 import { GLOBAL_TEAMS, INITIAL_PLAYERS } from './teams';
 import { IPL_PLAYERS, IPL_TEAMS } from './iplTeams';
