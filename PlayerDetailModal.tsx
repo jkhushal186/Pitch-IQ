@@ -471,41 +471,28 @@ export function PlayerDetailModal({
             <h3 className="text-sm font-semibold text-white mb-3">
               International & Format Career Breakdown
             </h3>
-            <div className="overflow-x-auto rounded-xl border border-white/12 bg-black/25">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-black/35 text-slate-300 border-b border-white/10">
-                  <tr>
-                    <th className="py-2.5 px-3 font-medium">Format</th>
-                    <th className="py-2.5 px-3 font-medium text-right">Matches</th>
-                    <th className="py-2.5 px-3 font-medium text-right">Runs</th>
-                    <th className="py-2.5 px-3 font-medium text-right">Bat Avg</th>
-                    <th className="py-2.5 px-3 font-medium text-right">Strike Rate</th>
-                    <th className="py-2.5 px-3 font-medium text-right">Wickets</th>
-                    <th className="py-2.5 px-3 font-medium text-right">Econ</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/8 font-mono tabular-nums">
-                  {(['T20', 'ODI', 'Test'] as CricketFormat[]).map((fmt) => {
-                    const st = player.stats[fmt];
-                    const isCurrent = fmt === format;
-                    return (
-                      <tr
-                        key={fmt}
-                        className={isCurrent ? 'bg-emerald-500/15 text-white' : 'text-slate-200'}
-                      >
-                        <td className="py-2.5 px-3 font-sans font-semibold">{fmt}</td>
-                        <td className="py-2.5 px-3 text-right">{st.matches}</td>
-                        <td className="py-2.5 px-3 text-right">{st.runs.toLocaleString()}</td>
-                        <td className="py-2.5 px-3 text-right">{st.average ? st.average.toFixed(1) : '—'}</td>
-                        <td className="py-2.5 px-3 text-right">{st.strikeRate ? st.strikeRate.toFixed(1) : '—'}</td>
-                        <td className="py-2.5 px-3 text-right">{st.wickets}</td>
-                        <td className="py-2.5 px-3 text-right">{st.economy ? st.economy.toFixed(2) : '—'}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            {player.statsVerified ? (
+              <div className="overflow-x-auto rounded-xl border border-white/12 bg-black/25">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-black/35 text-slate-300 border-b border-white/10">
+                    <tr><th className="py-2.5 px-3 font-medium">Format</th><th className="py-2.5 px-3 font-medium text-right">Matches</th><th className="py-2.5 px-3 font-medium text-right">Runs</th><th className="py-2.5 px-3 font-medium text-right">Bat Avg</th><th className="py-2.5 px-3 font-medium text-right">Strike Rate</th><th className="py-2.5 px-3 font-medium text-right">Wickets</th><th className="py-2.5 px-3 font-medium text-right">Econ</th></tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/8 font-mono tabular-nums">
+                    {(['T20', 'ODI', 'Test'] as CricketFormat[]).map((fmt) => {
+                      const st = player.stats[fmt];
+                      const isCurrent = fmt === format;
+                      return <tr key={fmt} className={isCurrent ? 'bg-emerald-500/15 text-white' : 'text-slate-200'}>
+                        <td className="py-2.5 px-3 font-sans font-semibold">{fmt}</td><td className="py-2.5 px-3 text-right">{st.matches}</td><td className="py-2.5 px-3 text-right">{st.runs.toLocaleString()}</td><td className="py-2.5 px-3 text-right">{st.average ? st.average.toFixed(1) : '—'}</td><td className="py-2.5 px-3 text-right">{st.strikeRate ? st.strikeRate.toFixed(1) : '—'}</td><td className="py-2.5 px-3 text-right">{st.wickets}</td><td className="py-2.5 px-3 text-right">{st.economy ? st.economy.toFixed(2) : '—'}</td>
+                      </tr>;
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 p-4 text-sm text-amber-100">
+                Official career figures are not verified for this profile yet. PitchIQ is hiding stored estimates rather than presenting them as real statistics.
+              </div>
+            )}
           </div>
         </div>
       </div>
