@@ -79,6 +79,7 @@ export function LeagueHubView({
 }: LeagueHubViewProps) {
   const leagueTeams = useMemo(() => teams.filter((t) => t.league === league), [teams, league]);
   const [opponentTeamId, setOpponentTeamId] = useState('');
+  const [scoutPlayerId, setScoutPlayerId] = useState('');
 
   const activeFranchise = useMemo(
     () => (selectedTeam.league === league ? selectedTeam : leagueTeams[0] || selectedTeam),
@@ -146,6 +147,12 @@ export function LeagueHubView({
   });
   const activeMetrics = squadMetrics(franchiseSquad);
   const opponentMetrics = squadMetrics(opponentSquad);
+  const scoutPlayer = opponentSquad.find((p) => p.id === scoutPlayerId) || opponentSquad[0] || null;
+  const opponentBowlers = franchiseSquad.filter((p) =>
+    p.bowlingStyle && !/^(none|n\/a|not applicable)$/i.test(p.bowlingStyle)
+  ).sort((a, b) => (b.stats.T20?.wickets || 0) - (a.stats.T20?.wickets || 0)).slice(0, 5);
+  const phaseEntries = scoutPlayer ? Object.entries(scoutPlayer.phaseImpact) as [string, number][] : [];
+  const strongestPhase = phaseEntries.sort((a, b) => b[1] - a[1])[0];
 
   const handleFranchiseClick = (team: Team) => {
     onSelectTeam(team);
@@ -539,6 +546,48 @@ export function LeagueHubView({
             </div>)}
           </div>
           <p className="text-[10px] text-slate-500">Comparison uses the squad T20 figures currently stored in PitchIQ and each player's modelled fit for the selected venue, strip, weather and innings scenario. It is not verified batter-vs-bowler head-to-head data.</p>
+        </section>
+      )}
+
+      {opponentTeam && opponentSquad.length > 0 && (
+        <section className="p-5 sm:p-6 rounded-2xl bg-[#090F1A]/55 backdrop-blur-xl border border-amber-400/25 space-y-4">
+          <div>
+            <div className="text-[11px] uppercase tracking-widest text-amber-300 font-semibold">Opponent scouting · Player-by-player</div>
+            <h2 className="font-display text-2xl font-bold text-white mt-1">Weakness & Match-up Report</h2>
+            <p className="text-xs text-slate-400 mt-1">Select any opponent batter to inspect the stored scouting profile and your available bowling options.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {opponentSquad.map((p) => (
+              <button key={p.id} type="button" onClick={() => setScoutPlayerId(p.id)}
+                className={`px-3 py-2 rounded-lg border text-xs font-semibold transition-colors ${scoutPlayer?.id === p.id ? 'bg-amber-400/20 border-amber-300 text-white' : 'bg-black/25 border-white/10 text-slate-300 hover:border-white/30'}`}>
+                {p.name}
+              </button>
+            ))}
+          </div>
+          {scoutPlayer && (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
+              <div className="lg:col-span-2 rounded-xl bg-black/25 border border-white/10 p-4 space-y-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div><h3 className="text-lg font-bold text-white">{scoutPlayer.name}</h3><p className="text-xs text-slate-400">{scoutPlayer.role} · {scoutPlayer.battingStyle} batter · {scoutPlayer.bowlingStyle || 'No bowling style listed'}</p></div>
+                  <button type="button" onClick={() => onInspectPlayer(scoutPlayer)} className="text-xs text-emerald-300 hover:underline">Full player profile ↗</button>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {[{label:'T20 runs',value:scoutPlayer.stats.T20?.runs ?? '—'},{label:'Average',value:scoutPlayer.stats.T20?.average?.toFixed(1) ?? '—'},{label:'Strike rate',value:scoutPlayer.stats.T20?.strikeRate?.toFixed(1) ?? '—'},{label:'Dismissals / wkts',value:scoutPlayer.stats.T20?.wickets ?? '—'}].map(x => <div key={x.label} className="rounded-lg bg-white/5 p-2"><div className="text-[10px] text-slate-400">{x.label}</div><div className="text-sm font-bold text-white tabular-nums">{x.value}</div></div>)}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div><div className="text-[10px] uppercase tracking-wider text-emerald-300 mb-2">Recorded strengths</div>{scoutPlayer.strengths?.length ? scoutPlayer.strengths.map((x,i)=><div key={i} className="text-xs text-slate-200 py-1">+ {x}</div>) : <p className="text-xs text-slate-500">No strength notes stored.</p>}</div>
+                  <div><div className="text-[10px] uppercase tracking-wider text-rose-300 mb-2">Recorded weaknesses</div>{scoutPlayer.weaknesses?.length ? scoutPlayer.weaknesses.map((x,i)=><div key={i} className="text-xs text-slate-200 py-1">− {x}</div>) : <p className="text-xs text-slate-500">No weakness notes stored.</p>}</div>
+                </div>
+              </div>
+              <div className="rounded-xl bg-black/25 border border-white/10 p-4 space-y-3">
+                <div className="text-[10px] uppercase tracking-wider text-amber-300">Phase impact model</div>
+                {phaseEntries.map(([phase,score])=><div key={phase}><div className="flex justify-between text-xs text-slate-300"><span className="capitalize">{phase}</span><span className="font-mono">{score}/100</span></div><div className="h-1.5 rounded-full bg-white/10 mt-1 overflow-hidden"><div className="h-full rounded-full bg-amber-400" style={{width:`${Math.max(0,Math.min(100,score))}%`}} /></div></div>)}
+                {strongestPhase && <p className="text-xs text-slate-300">Model's strongest phase: <span className="text-amber-300 font-semibold capitalize">{strongestPhase[0]}</span>.</p>}
+                <div className="pt-2 border-t border-white/10"><div className="text-[10px] uppercase tracking-wider text-sky-300 mb-2">Your bowling options</div>{opponentBowlers.length ? opponentBowlers.map(b=><div key={b.id} className="py-1.5 border-b border-white/5"><div className="text-xs font-semibold text-white">{b.name}</div><div className="text-[10px] text-slate-400">{b.bowlingStyle} · {b.stats.T20?.wickets ?? 0} T20 wickets · Econ {b.stats.T20?.economy?.toFixed(2) ?? '—'}</div></div>) : <p className="text-xs text-slate-500">No bowling profiles available in your selected squad.</p>}</div>
+              </div>
+            </div>
+          )}
+          <p className="text-[10px] text-slate-500">Data honesty: this panel uses PitchIQ's stored player notes, T20 summary stats and modelled phase impact. Exact runs by field zone, strike-rate by line/length or delivery type, and verified batter-vs-bowler matchup records are not present in the current dataset, so they are not fabricated. Cricsheet ball-by-ball records identify batter, bowler, runs and wickets, but do not supply delivery line/length or shot-location fields.</p>
         </section>
       )}
 
