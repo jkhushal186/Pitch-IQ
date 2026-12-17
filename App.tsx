@@ -337,8 +337,9 @@ export default function App() {
     <div className="relative min-h-screen bg-transparent text-slate-100 flex flex-col selection:bg-emerald-500/30">
       <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
         <img
-          src="/src/assets/images/lords_cricket_stadium_bg_1797522280509.jpg"
-          alt="Lord's Cricket Ground"
+          key={selectedStadium.id}
+          src={`/api/cricket/stadium-photo?name=${encodeURIComponent(selectedStadium.name)}&city=${encodeURIComponent(selectedStadium.city)}&country=${encodeURIComponent(selectedStadium.country)}`}
+          alt={`${selectedStadium.name}, ${selectedStadium.city}`}
           className="w-full h-full object-cover object-center scale-[1.02]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#05080F]/58 via-[#05080F]/45 to-[#05080F]/76" />
