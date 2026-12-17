@@ -127,6 +127,7 @@ export function makeLeaguePlayer(spec: PlayerInputSpec, idx: number): Player {
       dewNight: w[2],
       windyCoastal: w[3],
     },
+    statsVerified: false,
     stats: {
       T20: {
         matches,
@@ -137,24 +138,8 @@ export function makeLeaguePlayer(spec: PlayerInputSpec, idx: number): Player {
         economy: econ,
         bowlingAverage: wkts > 0 ? Number(((matches * 22) / Math.max(1, wkts)).toFixed(1)) : 0,
       },
-      ODI: {
-        matches: Math.round(matches * 0.45),
-        runs: Math.round(runs * 0.7),
-        average: avg,
-        strikeRate: Math.round(sr * 0.68),
-        wickets: Math.round(wkts * 0.55),
-        economy: econ > 0 ? Number((econ * 0.7).toFixed(2)) : 0,
-        bowlingAverage: wkts > 0 ? 29.5 : 0,
-      },
-      Test: {
-        matches: Math.round(matches * 0.2),
-        runs: Math.round(runs * 0.4),
-        average: Number((avg * 0.95).toFixed(1)),
-        strikeRate: 56.5,
-        wickets: Math.round(wkts * 0.35),
-        economy: econ > 0 ? 3.25 : 0,
-        bowlingAverage: wkts > 0 ? 28.4 : 0,
-      },
+      ODI: { matches: 0, runs: 0, average: 0, strikeRate: 0, wickets: 0, economy: 0, bowlingAverage: 0 },
+      Test: { matches: 0, runs: 0, average: 0, strikeRate: 0, wickets: 0, economy: 0, bowlingAverage: 0 },
     },
   };
 }
