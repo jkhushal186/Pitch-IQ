@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface PlayerAvatarProps {
   name: string;
@@ -38,6 +38,11 @@ export function PlayerAvatar({
   const src = `/api/cricket/player-photo?name=${encodeURIComponent(name)}${
     wikiSlug ? `&wiki=${encodeURIComponent(wikiSlug)}` : ''
   }`;
+
+  useEffect(() => {
+    setFailed(false);
+    setLoaded(false);
+  }, [src]);
 
   return (
     <div
