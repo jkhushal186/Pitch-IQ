@@ -1,4 +1,4 @@
-import { Player, Team } from '../types/cricket';
+import { Player, Team } from './cricket';
 import { makeLeaguePlayer, PlayerInputSpec } from './leagueBuilder';
 
 export const SA20_TEAMS: Team[] = [
