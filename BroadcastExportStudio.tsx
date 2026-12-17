@@ -18,7 +18,7 @@ import {
   Stadium,
   Team,
   WeatherCondition,
-} from '../cricket';
+} from './cricket';
 
 interface BroadcastExportStudioProps {
   team: Team;
